@@ -19,13 +19,14 @@
 | **Live Evaluation Dashboard (Render)** | `https://sewasetu-mcp-81hv.onrender.com/eval-dashboard` | Real-time benchmark & transcript proofs |
 | **Live Evaluation API (Render)** | `https://sewasetu-mcp-81hv.onrender.com/api/evals/results` | JSON payload (100% pass rate) |
 | **Live Citizen MCP Stream (Render)** | `https://sewasetu-mcp-81hv.onrender.com/sse` | Protected Streamable SSE (`scope: citizen`) |
+| **Live Simulated SMS Gateway (Render)** | `https://sewasetu-portal-rlsy.onrender.com/__gateway/` | Live cloud telecom gateway console |
 | **Official Citizen Portal (Local)** | `http://localhost:8000` | Public / Citizen sign-in via OTP |
 | **Citizen Status Portal (Local)** | `http://localhost:8000/status` | Mobile Number + DOB (`DDMMYYYY`) |
 | **Officer Judicial Portal (Local)** | `http://localhost:8000/admin` | HTTP Basic Auth (`admin` / `admin123`) |
 | **Evaluation Benchmark Dashboard (Local)** | `http://localhost:8001/eval-dashboard` | Public Operator View (Zero Auth required) |
 | **Evaluation Benchmark API (Local)** | `http://localhost:8001/api/evals/results` | JSON payload (Pass rate, transcripts, DB proofs) |
 | **Multilingual AI Client Setup Guide (Local)**| `http://localhost:8001/mcp-guide` | Public Guide in English, Hindi, Kannada |
-| **Simulated SMS Gateway** | `http://localhost:8000/__gateway/` | Proxied gateway debugger |
+| **Simulated SMS Gateway (Local)** | `http://localhost:8000/__gateway/` | Proxied gateway debugger |
 
 ### 1.2 Officer Login Credentials
 * **Production (Render Cloud):**
@@ -75,7 +76,26 @@ docker compose ps
 ## 3. Live Verification & Health Checks
 
 ### Step 1: Verify All Microservice Endpoints
-Execute these curl commands to verify service availability and security gatekeepers:
+
+#### A. Cloud Production (Render)
+```bash
+# Verify Production Portal (HTTP 200)
+curl -s -o /dev/null -w "Prod Portal status: %{http_code}\n" https://sewasetu-portal-rlsy.onrender.com/
+
+# Verify Evaluation Dashboard (HTTP 200)
+curl -s -o /dev/null -w "Prod Eval Dashboard status: %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/eval-dashboard
+
+# Verify Evaluation API Results (HTTP 200)
+curl -s -o /dev/null -w "Prod Evals Results API: %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/api/evals/results
+
+# Verify Multilingual AI Setup Guide (HTTP 200)
+curl -s -o /dev/null -w "Prod Multilingual Guide: %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/mcp-guide
+
+# Verify Protected Citizen SSE Stream (HTTP 401 Unauthorized when missing token)
+curl -s -o /dev/null -w "Prod Citizen SSE (auth gatekeeper): %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/sse
+```
+
+#### B. Local Docker Environment
 ```bash
 # Verify Evaluation Dashboard (HTTP 200)
 curl -s -o /dev/null -w "eval-dashboard status: %{http_code}\n" http://localhost:8001/eval-dashboard
@@ -95,7 +115,12 @@ curl -s -o /dev/null -w "portal status: %{http_code}\n" http://localhost:8000/
 
 ### Step 2: Trigger Live Evaluation Suite
 Trigger the full 10-scenario evaluation suite against the live database:
+
 ```bash
+# On Cloud Production (Render)
+curl -s -X POST https://sewasetu-mcp-81hv.onrender.com/api/evals/run | jq '{status, run_id, pass_rate: .report.pass_rate_pct, passed: .report.passed_scenarios, total: .report.total_scenarios}'
+
+# On Local Docker Environment
 curl -s -X POST http://localhost:8001/api/evals/run | jq '{status, run_id, pass_rate: .report.pass_rate_pct, passed: .report.passed_scenarios, total: .report.total_scenarios}'
 ```
 Expected output:
@@ -143,8 +168,8 @@ All 10 scenarios are benchmarked with turn-by-turn transcripts, tool call latenc
   *Details the three decisions that mattered most (Dual-isolation across ports/processes, Context window overflow clamping, Strict OAuth 2.1 zero-OTP boundary) and the one decision to make differently with more time.*
 * **3-Minute Loom Walkthrough Script:** [`docs/LOOM-SCRIPT.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/LOOM-SCRIPT.md)  
   *Comprehensive video recording script covering architecture, dual MCPs, live dashboard walkthrough, attack defenses, and key learnings.*
-* **Interactive Evaluation Dashboard:** Accessible at `http://localhost:8001/eval-dashboard` with live AJAX re-runs and before/after database proofs.
-* **Multilingual AI Client Setup Guide:** Accessible at `http://localhost:8001/mcp-guide` (English, Hindi, and Kannada) with interactive tabs and code snippets for Claude, ChatGPT, Gemini, and Cursor.
+* **Interactive Evaluation Dashboard:** Accessible on cloud at [`https://sewasetu-mcp-81hv.onrender.com/eval-dashboard`](https://sewasetu-mcp-81hv.onrender.com/eval-dashboard) or locally at `http://localhost:8001/eval-dashboard` with live AJAX re-runs and before/after database proofs.
+* **Multilingual AI Client Setup Guide:** Accessible on cloud at [`https://sewasetu-mcp-81hv.onrender.com/mcp-guide`](https://sewasetu-mcp-81hv.onrender.com/mcp-guide) or locally at `http://localhost:8001/mcp-guide` (English, Hindi, and Kannada) with interactive tabs and code snippets for Claude, ChatGPT, Gemini, and Cursor.
 * **Complete Operational & Deployment Manual:** [`MANUAL.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/MANUAL.md)
 * **System Architecture Specification:** [`docs/superpowers/specs/2026-10-18-sewasetu-mcp-design.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/superpowers/specs/2026-10-18-sewasetu-mcp-design.md)
 * **Step-by-Step Implementation Plan:** [`docs/superpowers/plans/2026-10-18-sewasetu-mcp-implementation.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/superpowers/plans/2026-10-18-sewasetu-mcp-implementation.md)

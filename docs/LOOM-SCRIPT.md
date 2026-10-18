@@ -22,7 +22,7 @@
 > "Hello Harsh and the Sewa Setu evaluation team. Welcome to the technical walkthrough of our autonomous AI assistance architecture for Purvanchal's Old Age Pension Scheme. Over the past sprint, we engineered a production-grade, dual-isolated Model Context Protocol deployment that connects autonomous LLMs directly to the official government portal while preserving the portal as the absolute system of record."
 
 > **[0:12 - 0:30] Presenter:**  
-> "Right here on my screen, you can see the complete Docker Compose stack running five integrated services: our PostgreSQL database with 100,000 production records, the unmodified core Flask portal on port 8000, our telecom SMS gateway, the deemed-approval scheduler, and our dedicated dual MCP service hosting endpoints on ports 8001 and 8002."
+> "Right here on my screen, you can see the complete Docker Compose stack running five integrated services: our PostgreSQL database with 100,000 production records, the unmodified core Flask portal on port 8000, our telecom SMS gateway, the deemed-approval scheduler, and our dedicated dual MCP service hosting endpoints on ports 8001 and 8002 — which we have also deployed and verified live in the cloud on Render."
 
 ---
 

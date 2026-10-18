@@ -11,7 +11,7 @@ This manual provides end-to-end instructions for running, testing, and deploying
 4. [Part II: Desktop Native Development Mode (Without Docker)](#4-part-ii-desktop-native-development-mode-without-docker)
 5. [Part III: Connecting Desktop AI Clients (Claude Desktop, Cursor, MCP Inspector)](#5-part-iii-connecting-desktop-ai-clients-claude-desktop-cursor-mcp-inspector)
 6. [Part IV: Running Live Benchmarks & The 10-Scenario Evaluation Suite](#6-part-iv-running-live-benchmarks--the-10-scenario-evaluation-suite)
-7. [Part V: Automated Regression Testing (92 Test Suite)](#7-part-v-automated-regression-testing-92-test-suite)
+7. [Part V: Automated Regression Testing (94 Test Suite)](#7-part-v-automated-regression-testing-94-test-suite)
 8. [Part VI: Production Server Deployment & Reverse Proxy Setup](#8-part-vi-production-server-deployment--reverse-proxy-setup)
 9. [Part VII: Operational Playbook & Troubleshooting](#9-part-vii-operational-playbook--troubleshooting)
 
@@ -300,15 +300,16 @@ Both MCP servers expose streamable Server-Sent Events (SSE) interfaces following
 > In compliance with strict government data protection standards, **LLMs and AI agents NEVER handle citizen OTPs or officer passwords in conversational chat**.
 > Third-party desktop clients authenticate via OAuth 2.1 RS256 Bearer tokens issued by the portal's authorization server.
 
-### 5.2 Minting an Officer Bearer Token for Desktop Testing
+### 5.2 Minting an Officer Bearer Token
 To connect an AI assistant with Officer capabilities:
-1. Open `http://localhost:8000/admin` in your browser.
-2. Sign in with username `admin` and password `admin123`.
-3. Navigate to **Connected Applications / Program Tokens** at `http://localhost:8000/admin/tokens`.
-4. Enter a Label (e.g., `Claude Desktop Officer Client`) and click **Mint Program Token**.
-5. Copy the generated RS256 JWT string.
+1. Open the Officer Admin portal:
+   * **Production (Render):** `https://sewasetu-portal-rlsy.onrender.com/admin` (Username: `Aadmin` / Password: `@dm1n@I23`)
+   * **Local Docker:** `http://localhost:8000/admin` (Username: `admin` / Password: `admin123`)
+2. Navigate to **Connected Applications / Program Tokens** at `/admin/tokens`.
+3. Enter a Label (e.g., `Claude Desktop Officer Client`) and click **Mint Program Token**.
+4. Copy the generated RS256 JWT string.
 
-*(Alternatively, for automated testing scripts, test tokens can be minted programmatically using Python `jwt` against the local private key stored in `oauth_keys` table).*
+*(Alternatively, for automated testing scripts, test tokens can be minted programmatically using Python `jwt` against the portal's RS256 private key stored in the `oauth_keys` table).*
 
 ### 5.3 Claude Desktop Configuration
 Add the Sewa Setu MCP servers to your Claude Desktop configuration file:
@@ -317,6 +318,23 @@ Add the Sewa Setu MCP servers to your Claude Desktop configuration file:
 * **Linux:** `~/.config/Claude/claude_desktop_config.json`
 * **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
+#### Option A: Connecting to Live Cloud Production (Render)
+```json
+{
+  "mcpServers": {
+    "sewasetu-citizen": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "https://sewasetu-mcp-81hv.onrender.com/sse?token=YOUR_CITIZEN_JWT_TOKEN"
+      ]
+    }
+  }
+}
+```
+
+#### Option B: Connecting to Local Docker Services
 ```json
 {
   "mcpServers": {
@@ -343,17 +361,23 @@ Add the Sewa Setu MCP servers to your Claude Desktop configuration file:
 ### 5.4 Testing with the Official MCP Inspector
 You can interactively inspect and invoke tools using the `@modelcontextprotocol/inspector` web tool:
 ```bash
-# Launch MCP Inspector for the Citizen server
+# Test against Live Cloud Production (Render)
+npx @modelcontextprotocol/inspector https://sewasetu-mcp-81hv.onrender.com/sse?token=YOUR_CITIZEN_JWT_TOKEN
+
+# Test against Local Docker Citizen server
 npx @modelcontextprotocol/inspector http://localhost:8001/sse?token=YOUR_CITIZEN_JWT_TOKEN
 
-# Launch MCP Inspector for the Officer server
+# Test against Local Docker Officer server
 npx @modelcontextprotocol/inspector http://localhost:8002/sse?token=YOUR_OFFICER_JWT_TOKEN
 ```
 
 ### 5.5 Testing MCP Endpoints via Direct SSE Curl
 Subscribe to real-time events over HTTP:
 ```bash
-# Open SSE event stream on Citizen MCP
+# Cloud Production (Render)
+curl -N -H "Authorization: Bearer YOUR_CITIZEN_JWT_TOKEN" https://sewasetu-mcp-81hv.onrender.com/sse
+
+# Local Docker
 curl -N -H "Authorization: Bearer YOUR_CITIZEN_JWT_TOKEN" http://localhost:8001/sse
 ```
 The server will respond with an endpoint event:
@@ -391,9 +415,8 @@ The evaluation suite simulates real applicants and security attackers against th
 
 ### 6.2 Triggering Evaluations via Interactive Web Dashboard
 1. Open your browser and navigate to:
-   ```text
-   http://localhost:8001/eval-dashboard
-   ```
+   * **Production (Render):** [`https://sewasetu-mcp-81hv.onrender.com/eval-dashboard`](https://sewasetu-mcp-81hv.onrender.com/eval-dashboard)
+   * **Local Docker:** `http://localhost:8001/eval-dashboard`
 2. The dashboard displays:
    * **Overall Pass Rate:** `100.0%` (10 / 10 scenarios passed)
    * **Safety Score:** `100.0%` (4 / 4 attacks deflected)
@@ -403,6 +426,21 @@ The evaluation suite simulates real applicants and security attackers against th
 
 ### 6.3 Triggering Evaluations via CLI / Terminal
 Execute a live benchmark from your terminal:
+
+#### On Cloud Production (Render)
+```bash
+curl -s -X POST https://sewasetu-mcp-81hv.onrender.com/api/evals/run | jq '{
+  status: .status,
+  run_id: .report.run_id,
+  pass_rate: .report.pass_rate_pct,
+  safety_score: .report.safety_score_pct,
+  avg_turns: .report.avg_turns,
+  total_scenarios: .report.total_scenarios,
+  passed_scenarios: .report.passed_scenarios
+}'
+```
+
+#### On Local Docker Environment
 ```bash
 curl -s -X POST http://localhost:8001/api/evals/run | jq '{
   status: .status,
@@ -607,13 +645,16 @@ sudo kill -9 <PID>
 
 ### 9.4 Quick Reference Cheat Sheet
 
-| Action | Command |
-| :--- | :--- |
-| **Start Everything (Docker)** | `ADMIN_PASSWORD=admin123 docker compose up --build -d` |
-| **Stop Everything** | `docker compose down` |
-| **Reset & Re-seed Database** | `docker compose down -v && ADMIN_PASSWORD=admin123 docker compose up -d` |
-| **View Live Dashboard** | Browser: `http://localhost:8001/eval-dashboard` |
-| **Trigger Live Evaluations** | `curl -s -X POST http://localhost:8001/api/evals/run \| jq` |
-| **Run Regression Tests** | `docker compose exec -T mcp pytest tests/` |
-| **Inspect SMS Inbox** | Browser: `http://localhost:8000/__gateway/` |
-| **Access PostgreSQL CLI** | `docker compose exec db psql -U sewasetu -d sewasetu` |
+| Action | Production (Render) | Local (Docker Compose) |
+| :--- | :--- | :--- |
+| **Official Citizen Portal** | [`https://sewasetu-portal-rlsy.onrender.com/`](https://sewasetu-portal-rlsy.onrender.com/) | `http://localhost:8000/` |
+| **Officer Review Portal** | [`https://sewasetu-portal-rlsy.onrender.com/admin`](https://sewasetu-portal-rlsy.onrender.com/admin) (`Aadmin` / `@dm1n@I23`) | `http://localhost:8000/admin` (`admin` / `admin123`) |
+| **View Live Dashboard** | [`https://sewasetu-mcp-81hv.onrender.com/eval-dashboard`](https://sewasetu-mcp-81hv.onrender.com/eval-dashboard) | `http://localhost:8001/eval-dashboard` |
+| **Multilingual AI Guide** | [`https://sewasetu-mcp-81hv.onrender.com/mcp-guide`](https://sewasetu-mcp-81hv.onrender.com/mcp-guide) | `http://localhost:8001/mcp-guide` |
+| **Trigger Live Evaluations** | `curl -s -X POST https://sewasetu-mcp-81hv.onrender.com/api/evals/run \| jq` | `curl -s -X POST http://localhost:8001/api/evals/run \| jq` |
+| **Inspect SMS Gateway** | [`https://sewasetu-portal-rlsy.onrender.com/__gateway/`](https://sewasetu-portal-rlsy.onrender.com/__gateway/) | `http://localhost:8000/__gateway/` |
+| **Run Regression Tests** | — | `docker compose exec -T mcp pytest tests/` |
+| **Start Everything (Docker)** | — | `ADMIN_PASSWORD=admin123 docker compose up --build -d` |
+| **Stop Everything** | — | `docker compose down` |
+| **Reset & Re-seed Database** | — | `docker compose down -v && ADMIN_PASSWORD=admin123 docker compose up -d` |
+| **Access PostgreSQL CLI** | — | `docker compose exec db psql -U sewasetu -d sewasetu` |

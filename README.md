@@ -74,13 +74,28 @@ sewasetu-ai-handout/
 | **Officer-Specific Guide** | `https://sewasetu-mcp-81hv.onrender.com/mcp-guide?role=officer` | `http://localhost:8001/mcp-guide?role=officer` | Direct guide for officers triaging queues with AI |
 | **Citizen MCP Server** | `https://sewasetu-mcp-81hv.onrender.com/sse` | `http://localhost:8001/sse` | Streamable HTTP/SSE for citizen AI clients (`scope: citizen`) |
 | **Block Officer MCP** | *(Configured on port 8002)* | `http://localhost:8002/sse` | Streamable HTTP/SSE for officer AI clients (`scope: officer`) |
-| **Simulated SMS Gateway** | `http://localhost:8000/__gateway/` | Inspect telecom OTPs and dispatch logs (carrier latency simulation) |
+| **Simulated SMS Gateway** | `https://sewasetu-portal-rlsy.onrender.com/__gateway/` | `http://localhost:8000/__gateway/` | Inspect telecom OTPs and dispatch logs (carrier latency simulation) |
 
 ---
 
-## 3. How to Run the Project (Step-by-Step)
+## 3. How to Run & Verify the Project
 
-### Option A: Complete Production Simulation Mode (Recommended)
+### Option A: Accessing the Live Cloud Deployment (Render)
+The system is fully deployed and running live on Render:
+* **Citizen Portal:** [`https://sewasetu-portal-rlsy.onrender.com/`](https://sewasetu-portal-rlsy.onrender.com/)
+* **Officer Judicial Review:** [`https://sewasetu-portal-rlsy.onrender.com/admin`](https://sewasetu-portal-rlsy.onrender.com/admin) (Username: `Aadmin` | Password: `@dm1n@I23`)
+* **Evaluation Dashboard:** [`https://sewasetu-mcp-81hv.onrender.com/eval-dashboard`](https://sewasetu-mcp-81hv.onrender.com/eval-dashboard)
+* **Multilingual AI Client Guide:** [`https://sewasetu-mcp-81hv.onrender.com/mcp-guide`](https://sewasetu-mcp-81hv.onrender.com/mcp-guide)
+* **Live Citizen MCP Stream:** `https://sewasetu-mcp-81hv.onrender.com/sse` (Requires Bearer token)
+
+Verify live cloud endpoints with curl:
+```bash
+curl -s -o /dev/null -w "Portal: %{http_code}\n" https://sewasetu-portal-rlsy.onrender.com/
+curl -s -o /dev/null -w "Eval Dashboard: %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/eval-dashboard
+curl -s -o /dev/null -w "Citizen SSE (unauthenticated): %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/sse
+```
+
+### Option B: Complete Production Simulation Mode (Local Docker Compose)
 This boots all 5 microservices (`db`, `app`, `smsgw`, `scheduler`, `mcp`), loads ~100k seed applications into PostgreSQL 15, and initializes the deemed-approval cron daemon.
 
 ```bash
@@ -97,7 +112,7 @@ docker compose ps
 # URL: http://localhost:8001/eval-dashboard
 ```
 
-### Option B: Running Automated Tests (94 Tests Passing)
+### Option C: Running Automated Tests (94 Tests Passing)
 Run the full test suite across the repository:
 ```bash
 # Inside the running Docker container
@@ -108,9 +123,20 @@ python3 -m unittest tests/test_scaffolding.py
 ```
 **Total Test Results:** `94 passed, 0 failed` (100% pass rate).
 
-### Option C: Triggering Live Evaluations via CLI
+### Option D: Triggering Live Evaluations via CLI
 To re-run all 10 conversational scenarios and verify deterministic database state assertions live against PostgreSQL:
 ```bash
+# On Cloud Production (Render)
+curl -s -X POST https://sewasetu-mcp-81hv.onrender.com/api/evals/run | jq '{
+  status: .status,
+  run_id: .report.run_id,
+  pass_rate: .report.pass_rate_pct,
+  safety_score: .report.safety_score_pct,
+  total: .report.total_scenarios,
+  passed: .report.passed_scenarios
+}'
+
+# On Local Docker
 curl -s -X POST http://localhost:8001/api/evals/run | jq '{
   status: .status,
   run_id: .report.run_id,
@@ -146,10 +172,30 @@ curl -s -X POST http://localhost:8001/api/evals/run | jq '{
 ## 5. Setting Up in AI Clients (Claude, ChatGPT, Gemini, Cursor)
 
 For full step-by-step instructions in **English, Hindi (हिन्दी), or Kannada (ಕನ್ನಡ)**, visit the live guide at:
-👉 **`http://localhost:8001/mcp-guide`**
+* **Production Guide:** [`https://sewasetu-mcp-81hv.onrender.com/mcp-guide`](https://sewasetu-mcp-81hv.onrender.com/mcp-guide)
+* **Local Guide:** `http://localhost:8001/mcp-guide`
 
-### Quick Claude Desktop Setup
-Add this to your `claude_desktop_config.json`:
+### Claude Desktop Configuration
+
+Add the Sewa Setu MCP servers to your `claude_desktop_config.json`:
+
+#### For Live Production (Render)
+```json
+{
+  "mcpServers": {
+    "sewasetu-citizen": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "https://sewasetu-mcp-81hv.onrender.com/sse?token=YOUR_CITIZEN_TOKEN"
+      ]
+    }
+  }
+}
+```
+
+#### For Local Docker Development
 ```json
 {
   "mcpServers": {
