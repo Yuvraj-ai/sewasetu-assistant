@@ -69,14 +69,16 @@ class CitizenAuthMiddleware(BaseHTTPMiddleware):
     and bind the authenticated citizen identity (`sub: citizen:<mobile>`) to the execution context.
     """
 
-    PUBLIC_PATHS = {"/health", "/docs", "/openapi.json", "/eval-dashboard"}
+    PUBLIC_PATHS = {"/health", "/docs", "/openapi.json", "/eval-dashboard", "/mcp-guide", "/guide"}
 
     async def dispatch(self, request: Request, call_next):
-        # Allow unrestricted access to health, schema, and eval-dashboard routes
+        # Allow unrestricted access to health, schema, eval-dashboard, and mcp-guide routes
         if (
             request.url.path in self.PUBLIC_PATHS
             or request.url.path.startswith("/eval-dashboard")
             or request.url.path.startswith("/api/evals")
+            or request.url.path.startswith("/mcp-guide")
+            or request.url.path.startswith("/guide")
         ):
             return await call_next(request)
 

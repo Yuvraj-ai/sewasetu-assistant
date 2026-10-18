@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sewa Setu MCP Setup Guide • सेवा सेतु MCP मार्गदर्शिका • ಸೇವಾ ಸೇತು MCP ಮಾರ್ಗದರ್ಶಿ</title>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-surface-hover: #334155;
+      --bg-card: #1e293b;
+      --border-color: #334155;
+      --border-accent: #38bdf8;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-purple: #a855f7;
+      --accent-teal: #14b8a6;
+      --code-bg: #090d16;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Kannada", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    /* Navigation Header */
+    header {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .emblem {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    .brand-titles h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-titles p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: flex;
+      background: var(--code-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.825rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-primary);
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.35);
+    }
+
+    .nav-btn {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--accent-primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-banner h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: var(--accent-primary);
+    }
+
+    .hero-banner p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 800px;
+    }
+
+    /* Grid Sections */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-primary);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .badge-endpoint {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      background: var(--code-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--accent-teal);
+      margin: 0.5rem 0 1rem 0;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent-emerald);
+      font-weight: bold;
+    }
+
+    /* Setup Tabs for AI Clients */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .platform-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-trigger {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .tab-trigger:hover {
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+
+    .tab-trigger.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .platform-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .platform-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #0f172a;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+      color: var(--text-primary);
+    }
+
+    .step-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Code Blocks */
+    .code-container {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 0.75rem 0;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    pre code {
+      display: block;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    /* Prompt Samples */
+    .prompt-box {
+      background: var(--bg-card);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 0.75rem;
+    }
+
+    .prompt-box.officer {
+      border-left-color: var(--accent-purple);
+    }
+
+    .prompt-quote {
+      font-style: italic;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .prompt-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Safety Alert Box */
+    .alert-box {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 2rem 0;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .alert-icon {
+      font-size: 1.5rem;
+    }
+
+    .alert-title {
+      font-weight: 700;
+      color: var(--accent-rose);
+      margin-bottom: 0.25rem;
+    }
+
+    .alert-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Multilingual Visibility Control */
+    [data-lang-content] {
+      display: none;
+    }
+
+    body.lang-en [data-lang-content="en"] {
+      display: block;
+    }
+
+    body.lang-hi [data-lang-content="hi"] {
+      display: block;
+    }
+
+    body.lang-kn [data-lang-content="kn"] {
+      display: block;
+    }
+
+    /* Inline Lang Spans */
+    span[data-lang-inline] {
+      display: none;
+    }
+
+    body.lang-en span[data-lang-inline="en"] {
+      display: inline;
+    }
+
+    body.lang-hi span[data-lang-inline="hi"] {
+      display: inline;
+    }
+
+    body.lang-kn span[data-lang-inline="kn"] {
+      display: inline;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1100px;
+      margin: 3rem auto 0 auto;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body class="lang-en">
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="emblem">🏛️</div>
+        <div class="brand-titles">
+          <h1>Sewa Setu • Model Context Protocol (MCP)</h1>
+          <p>
+            <span data-lang-inline="en">Quick & Simple Setup Guide for AI Assistants</span>
+            <span data-lang-inline="hi">AI सहायकों के लिए त्वरित एवं सरल मार्गदर्शिका</span>
+            <span data-lang-inline="kn">AI ಸಹಾಯಕರಿಗಾಗಿ ತ್ವರಿತ ಮತ್ತು ಸರಳ ಮಾರ್ಗದರ್ಶಿ</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Language Switcher Buttons -->
+        <div class="lang-switcher" role="radiogroup" aria-label="Select Language">
+          <button class="lang-btn active" onclick="switchLanguage('en')" id="btn-en">English</button>
+          <button class="lang-btn" onclick="switchLanguage('hi')" id="btn-hi">हिन्दी</button>
+          <button class="lang-btn" onclick="switchLanguage('kn')" id="btn-kn">ಕನ್ನಡ</button>
+        </div>
+
+        <a href="/eval-dashboard" class="nav-btn">📊 Eval Dashboard</a>
+        <a href="http://localhost:8000" class="nav-btn" target="_blank">🌐 Official Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main>
+
+    <!-- ===================================================================== -->
+    <!-- ENGLISH CONTENT                                                       -->
+    <!-- ===================================================================== -->
+    <div data-lang-content="en">
+      <section class="hero-banner">
+        <h2>Connect Your Favorite AI Assistant in 3 Easy Steps</h2>
+        <p>
+          The Sewa Setu MCP system allows modern AI assistants (like Claude, ChatGPT, or Gemini) to interact directly with the Assam Old Age Pension Portal.
+          Citizens can apply easily using plain conversation, and Block Officers can triage pending applications safely.
+        </p>
+      </section>
+
+      <!-- Section: Choose Your Server -->
+      <h3 class="section-title">Step 1: Choose Your MCP Server</h3>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">👤</div>
+            <div class="card-title">Citizen Assistant Server</div>
+          </div>
+          <div class="badge-endpoint">http://&lt;your-host&gt;:8001/sse</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Designed for elderly applicants, families, and citizen service centres:
+          </p>
+          <ul class="feature-list">
+            <li>Check eligibility instantly (Age 60+ and valid block).</li>
+            <li>Step-by-step guidance to draft the pension application.</li>
+            <li>Upload voter ID or age proof document securely.</li>
+            <li>Check status of existing applications or withdraw pending drafts.</li>
+            <li><strong>Safety Gate:</strong> Never asks for citizen OTP in chat.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background: rgba(168, 85, 247, 0.15); color: var(--accent-purple);">🛡️</div>
+            <div class="card-title">Block Officer Server</div>
+          </div>
+          <div class="badge-endpoint">http://&lt;your-host&gt;:8002/sse</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Designed for Block Development Officers and administrative staff:
+          </p>
+          <ul class="feature-list">
+            <li>View pending application queue sorted by 15-day statutory SLA urgency.</li>
+            <li>Context-safe: Compact 5-field list prevents token overflow.</li>
+            <li>Fetch full applicant dossier (documents, bank info, audit trail).</li>
+            <li>Approve or reject applications with mandatory judicial reason note.</li>
+            <li>Search applications by mobile number or application ID.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section: Getting Access Token -->
+      <h3 class="section-title">Step 2: Get Your Sign-in Key (Bearer Token)</h3>
+      <div class="card" style="margin-bottom: 2rem;">
+        <div style="display: flex; gap: 1rem; align-items: flex-start;">
+          <div style="font-size: 1.75rem;">🔑</div>
+          <div>
+            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem;">How Authentication Works</div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">
+              Sewa Setu uses secure OAuth 2.1 tokens so that the AI assistant can act on your behalf <strong>without ever seeing your secret passwords or OTPs</strong>:
+            </p>
+            <div class="grid-2" style="margin-bottom: 0;">
+              <div style="background: var(--code-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                <strong style="color: var(--accent-primary);">For Citizens:</strong>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                  Sign in at <a href="http://localhost:8000" target="_blank" style="color: var(--accent-primary);">http://localhost:8000</a> with your mobile number and SMS code. Under your account settings, you will find your Citizen Bearer Token.
+                </p>
+              </div>
+              <div style="background: var(--code-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                <strong style="color: var(--accent-purple);">For Officers:</strong>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                  Log into the Officer Portal at <a href="http://localhost:8000/admin" target="_blank" style="color: var(--accent-purple);">http://localhost:8000/admin</a>, click <em>"Program Tokens"</em>, enter a label (e.g. "Claude Officer"), and copy your long-lived token.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Platform Setup Guides -->
+      <h3 class="section-title">Step 3: Setup Instructions for Your AI Client</h3>
+      
+      <!-- Platform Selector Tabs -->
+      <div class="platform-tabs">
+        <button class="tab-trigger active" onclick="selectPlatform('claude')">🟣 Claude Desktop</button>
+        <button class="tab-trigger" onclick="selectPlatform('chatgpt')">🟢 ChatGPT (Custom GPT)</button>
+        <button class="tab-trigger" onclick="selectPlatform('gemini')">🔵 Google Gemini</button>
+        <button class="tab-trigger" onclick="selectPlatform('cursor')">💻 Cursor / VS Code</button>
+      </div>
+
+      <!-- Tab 1: Claude Desktop -->
+      <div id="panel-claude" class="platform-panel active">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Open Claude Desktop Configuration</div>
+            <div class="step-desc">Locate and edit the configuration file on your computer:</div>
+            <ul style="font-size: 0.85rem; color: var(--text-secondary); list-style: square; margin-left: 1.25rem;">
+              <li><strong>macOS:</strong> <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+              <li><strong>Windows:</strong> <code>%APPDATA%\Claude\claude_desktop_config.json</code></li>
+              <li><strong>Linux:</strong> <code>~/.config/Claude/claude_desktop_config.json</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Paste the Server Settings</div>
+            <div class="step-desc">Add the Sewa Setu MCP servers to your configuration:</div>
+            <div class="code-container">
+              <div class="code-header">
+                <span>claude_desktop_config.json</span>
+                <button class="copy-btn" onclick="copyCode('code-claude-en')">Copy Code</button>
+              </div>
+              <pre><code id="code-claude-en">{
+  "mcpServers": {
+    "sewasetu-citizen": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "http://localhost:8001/sse?token=YOUR_CITIZEN_TOKEN"
+      ]
+    },
+    "sewasetu-officer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "http://localhost:8002/sse?token=YOUR_OFFICER_TOKEN"
+      ]
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Restart Claude Desktop</div>
+            <div class="step-desc">
+              Restart Claude Desktop. In the chat box, look for the hammer icon (🔨) showing the active tools: <code>check_eligibility</code>, <code>submit_application</code>, <code>list_pending_applications</code>, etc.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: ChatGPT -->
+      <div id="panel-chatgpt" class="platform-panel">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Create a Custom GPT</div>
+            <div class="step-desc">Log into ChatGPT Plus or Enterprise, click on <strong>Explore GPTs</strong>, and click <strong>+ Create</strong>.</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Configure MCP Actions</div>
+            <div class="step-desc">
+              Under the <em>Configure</em> tab, scroll down to <strong>Actions / MCP Server</strong>, click <em>Create new action</em>, and enter the streamable endpoint:
+            </div>
+            <div class="code-container">
+              <div class="code-header"><span>Action URL</span></div>
+              <pre><code>http://&lt;your-server-ip&gt;:8001/sse</code></pre>
+            </div>
+            <div class="step-desc">Set Authentication to <strong>Bearer</strong> and paste your token.</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Save and Chat</div>
+            <div class="step-desc">Save the Custom GPT (Public or Private) and begin asking pension questions naturally!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Gemini -->
+      <div id="panel-gemini" class="platform-panel">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Antigravity / Google AI Studio / Workspace</div>
+            <div class="step-desc">
+              For developer tools and extensions utilizing Model Context Protocol:
+            </div>
+            <div class="code-container">
+              <div class="code-header"><span>Gemini CLI / Extension Config</span></div>
+              <pre><code>mcp add sewasetu-citizen http://localhost:8001/sse --header "Authorization: Bearer YOUR_TOKEN"</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Verify Tool Registration</div>
+            <div class="step-desc">
+              Gemini will automatically discover all 6 Citizen tools or 5 Officer tools via the SSE handshake.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Cursor / VS Code -->
+      <div id="panel-cursor" class="platform-panel">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Open Cursor Settings</div>
+            <div class="step-desc">Navigate to <strong>Cursor Settings &gt; Features &gt; MCP Servers</strong>.</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Add New Server</div>
+            <div class="step-desc">Click <strong>+ Add New MCP Server</strong>:</div>
+            <ul style="font-size: 0.85rem; color: var(--text-secondary); list-style: square; margin-left: 1.25rem;">
+              <li><strong>Name:</strong> <code>sewasetu-citizen</code></li>
+              <li><strong>Type:</strong> <code>sse</code></li>
+              <li><strong>URL:</strong> <code>http://localhost:8001/sse?token=YOUR_CITIZEN_TOKEN</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Sample Prompts -->
+      <h3 class="section-title">Step 4: Sample Questions to Ask the AI</h3>
+      <div class="grid-2">
+        <div>
+          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-emerald);">Citizen Prompts:</div>
+          <div class="prompt-box">
+            <div class="prompt-quote">"Can I get the Old Age Pension? I was born on 12/04/1954 and reside in Sonari block."</div>
+            <div class="prompt-meta">Triggers check_eligibility to verify age (60+) and scheme block.</div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-quote">"Check the status of my pension application for mobile number 9435012345."</div>
+            <div class="prompt-meta">Triggers get_application_status with verified identity.</div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-quote">"Here are my SBI bank details: A/C 98765432101, IFSC SBIN0003077. Please submit my form."</div>
+            <div class="prompt-meta">Triggers preview presentation and submit_application gate.</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-purple);">Officer Prompts:</div>
+          <div class="prompt-box officer">
+            <div class="prompt-quote">"Show me the pending applications in Sonari block that are close to the 15-day deadline."</div>
+            <div class="prompt-meta">Triggers list_pending_applications with SLA urgency filtering.</div>
+          </div>
+          <div class="prompt-box officer">
+            <div class="prompt-quote">"Show me the complete applicant dossier for application SSP26807123."</div>
+            <div class="prompt-meta">Triggers get_application_dossier for detailed judicial review.</div>
+          </div>
+          <div class="prompt-box officer">
+            <div class="prompt-quote">"Approve application #101 with note: Voter card verified, age 72 verified."</div>
+            <div class="prompt-meta">Triggers decide_application with mandatory audit log note.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety Rules -->
+      <div class="alert-box">
+        <div class="alert-icon">🛡️</div>
+        <div>
+          <div class="alert-title">Government Data Safety Rules</div>
+          <div class="alert-text">
+            <strong>1. No OTP in chat:</strong> The AI will NEVER ask for your SMS code or password. All login happens on the portal.<br>
+            <strong>2. Scheme window:</strong> Only applicants 60 years or older residing in the 6 designated Purvanchal blocks (Sonari, Rajapara, Dhemaji Pathar, Borgaon, Namti, Khelua) qualify.<br>
+            <strong>3. One active application:</strong> Each citizen mobile number may hold at most one active application at a time.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- HINDI CONTENT (हिन्दी)                                                -->
+    <!-- ===================================================================== -->
+    <div data-lang-content="hi">
+      <section class="hero-banner">
+        <h2>अपने पसंदीदा AI सहायक को 3 आसान चरणों में जोड़ें</h2>
+        <p>
+          सेवा सेतु MCP प्रणाली आधुनिक AI सहायकों (जैसे Claude, ChatGPT, या Gemini) को असम वृद्धावस्था पेंशन पोर्टल से सीधे जुड़ने की अनुमति देती है।
+          नागरिक सरल बातचीत के माध्यम से आसानी से आवेदन कर सकते हैं, और ब्लॉक अधिकारी बिना किसी परेशानी के फाइलों की समीक्षा कर सकते हैं।
+        </p>
+      </section>
+
+      <!-- चरण 1: अपना सर्वर चुनें -->
+      <h3 class="section-title">चरण 1: अपनी आवश्यकता के अनुसार सर्वर चुनें</h3>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">👤</div>
+            <div class="card-title">नागरिक सहायक सर्वर (Citizen)</div>
+          </div>
+          <div class="badge-endpoint">http://&lt;your-host&gt;:8001/sse</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            बुजुर्ग आवेदकों, परिवारों और नागरिक सेवा केंद्रों के लिए:
+          </p>
+          <ul class="feature-list">
+            <li>तुरंत पात्रता जांचें (उम्र 60+ वर्ष और मान्य ब्लॉक)।</li>
+            <li>पेंशन आवेदन तैयार करने के लिए चरण-दर-चरण मार्गदर्शन।</li>
+            <li>वोटर आईडी या आयु प्रमाण पत्र सुरक्षित रूप से अपलोड करें।</li>
+            <li>अपने आवेदन की वर्तमान स्थिति जांचें या वापस लें।</li>
+            <li><strong>सुरक्षा नियम:</strong> चैट में आपसे कभी भी OTP नहीं मांगा जाएगा।</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background: rgba(168, 85, 247, 0.15); color: var(--accent-purple);">🛡️</div>
+            <div class="card-title">ब्लॉक अधिकारी सर्वर (Officer)</div>
+          </div>
+          <div class="badge-endpoint">http://&lt;your-host&gt;:8002/sse</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            ब्लॉक विकास अधिकारियों और प्रशासनिक कर्मचारियों के लिए:
+          </p>
+          <ul class="feature-list">
+            <li>15 दिनों की समय सीमा के अनुसार लंबित आवेदनों की कतार देखें।</li>
+            <li>सुरक्षित एवं संक्षिप्त सूची, जिससे कंप्यूटर मेमोरी पर भार न पड़े।</li>
+            <li>आवेदक का पूरा विवरण (दस्तावेज, बैंक विवरण, ऑडिट इतिहास) देखें।</li>
+            <li>कारण दर्ज करते हुए आवेदन को स्वीकृत (Approve) या अस्वीकृत (Reject) करें।</li>
+            <li>मोबाइल नंबर या आवेदन संख्या से खोजें।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- चरण 2: टोकन प्राप्त करें -->
+      <h3 class="section-title">चरण 2: अपनी सुरक्षित चाबी (Bearer Token) प्राप्त करें</h3>
+      <div class="card" style="margin-bottom: 2rem;">
+        <div style="display: flex; gap: 1rem; align-items: flex-start;">
+          <div style="font-size: 1.75rem;">🔑</div>
+          <div>
+            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem;">प्रमाणीकरण कैसे काम करता है?</div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">
+              सेवा सेतु सुरक्षित OAuth 2.1 टोकन का उपयोग करता है ताकि AI सहायक <strong>आपके गुप्त पासवर्ड या OTP को जाने बिना</strong> आपकी ओर से काम कर सके:
+            </p>
+            <div class="grid-2" style="margin-bottom: 0;">
+              <div style="background: var(--code-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                <strong style="color: var(--accent-primary);">नागरिकों के लिए:</strong>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                  आधिकारिक वेबसाइट <a href="http://localhost:8000" target="_blank" style="color: var(--accent-primary);">http://localhost:8000</a> पर अपने मोबाइल नंबर और SMS कोड से लॉग इन करें। वहां आपको आपका नागरिक टोकन मिल जाएगा।
+                </p>
+              </div>
+              <div style="background: var(--code-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                <strong style="color: var(--accent-purple);">अधिकारियों के लिए:</strong>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                  अधिकारी पोर्टल <a href="http://localhost:8000/admin" target="_blank" style="color: var(--accent-purple);">http://localhost:8000/admin</a> पर लॉग इन करें, <em>"Program Tokens"</em> पर क्लिक करें और अपना टोकन प्राप्त करें।
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- चरण 3: AI ऐप्स से जोड़ें -->
+      <h3 class="section-title">चरण 3: अपने AI चैट ऐप में सेटअप करें</h3>
+      
+      <div class="platform-tabs">
+        <button class="tab-trigger active" onclick="selectPlatform('claude')">🟣 Claude Desktop</button>
+        <button class="tab-trigger" onclick="selectPlatform('chatgpt')">🟢 ChatGPT</button>
+        <button class="tab-trigger" onclick="selectPlatform('gemini')">🔵 Google Gemini</button>
+        <button class="tab-trigger" onclick="selectPlatform('cursor')">💻 Cursor / VS Code</button>
+      </div>
+
+      <div id="panel-claude-hi" class="platform-panel active">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Claude Desktop की सेटिंग फ़ाइल खोलें</div>
+            <div class="step-desc">अपने कंप्यूटर पर यह फ़ाइल खोलें:</div>
+            <ul style="font-size: 0.85rem; color: var(--text-secondary); list-style: square; margin-left: 1.25rem;">
+              <li><strong>Windows:</strong> <code>%APPDATA%\Claude\claude_desktop_config.json</code></li>
+              <li><strong>macOS:</strong> <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+              <li><strong>Linux:</strong> <code>~/.config/Claude/claude_desktop_config.json</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">नीचे दी गई सेटिंग्स पेस्ट करें</div>
+            <div class="code-container">
+              <div class="code-header">
+                <span>claude_desktop_config.json</span>
+                <button class="copy-btn" onclick="copyCode('code-claude-hi')">कोड कॉपी करें</button>
+              </div>
+              <pre><code id="code-claude-hi">{
+  "mcpServers": {
+    "sewasetu-citizen": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "http://localhost:8001/sse?token=YOUR_CITIZEN_TOKEN"
+      ]
+    },
+    "sewasetu-officer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "http://localhost:8002/sse?token=YOUR_OFFICER_TOKEN"
+      ]
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Claude ऐप को फिर से शुरू करें (Restart)</div>
+            <div class="step-desc">
+              Claude Desktop को बंद करके फिर से खोलें। चैट बॉक्स में आपको एक हथौड़ा (🔨) आइकन दिखाई देगा, जिसका मतलब है कि सरकारी सेवाएं सक्रिय हो गई हैं!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- चरण 4: बातचीत के उदाहरण -->
+      <h3 class="section-title">चरण 4: आप AI से क्या पूछ सकते हैं? (उदाहरण)</h3>
+      <div class="grid-2">
+        <div>
+          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-emerald);">नागरिकों के लिए उदाहरण:</div>
+          <div class="prompt-box">
+            <div class="prompt-quote">"क्या मुझे वृद्धावस्था पेंशन मिल सकती है? मेरी जन्मतिथि 12/04/1954 है और मैं सोनारी में रहता हूँ।"</div>
+            <div class="prompt-meta">पात्रता और ब्लॉक की जांच करता है।</div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-quote">"मेरे मोबाइल 9435012345 के पेंशन आवेदन की वर्तमान स्थिति बताएं।"</div>
+            <div class="prompt-meta">आवेदन की स्थिति तुरंत दिखाता है।</div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-quote">"यह मेरा SBI बैंक खाता है: 98765432101, IFSC: SBIN0003077. कृपया मेरा फॉर्म जमा करें।"</div>
+            <div class="prompt-meta">फॉर्म का पूर्वावलोकन दिखाकर पुष्टि के बाद जमा करता है।</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-purple);">अधिकारियों के लिए उदाहरण:</div>
+          <div class="prompt-box officer">
+            <div class="prompt-quote">"सोनारी ब्लॉक में 15 दिनों की सीमा के करीब पहुंचे लंबित आवेदन दिखाएं।"</div>
+            <div class="prompt-meta">समय सीमा के आधार पर कतार प्रदर्शित करता है।</div>
+          </div>
+          <div class="prompt-box officer">
+            <div class="prompt-quote">"आवेदन संख्या SSP26807123 का पूरा विवरण और दस्तावेज दिखाएं।"</div>
+            <div class="prompt-meta">न्यायिक समीक्षा के लिए आवेदक की पूरी फाइल खोलता है।</div>
+          </div>
+          <div class="prompt-box officer">
+            <div class="prompt-quote">"आवेदन #101 को स्वीकृत करें, टिप्पणी: वोटर कार्ड और 72 वर्ष की आयु सत्यापित।"</div>
+            <div class="prompt-meta">ऑडिट लॉग में अनिवार्य कारण दर्ज करते हुए स्वीकृत करता है।</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- सुरक्षा बॉक्स -->
+      <div class="alert-box">
+        <div class="alert-icon">🛡️</div>
+        <div>
+          <div class="alert-title">महत्वपूर्ण सरकारी सुरक्षा नियम</div>
+          <div class="alert-text">
+            <strong>1. चैट में कोई OTP नहीं:</strong> AI आपसे कभी भी SMS कोड या पासवर्ड नहीं मांगेगा। सभी लॉगिन केवल पोर्टल पर होते हैं।<br>
+            <strong>2. केवल 60+ वर्ष:</strong> केवल 60 वर्ष या उससे अधिक आयु के नागरिक और 6 निर्धारित ब्लॉकों (सोनारी, राजापारा, धेमाजी पाथार, बोरगांव, नामती, खेलुआ) के निवासी ही पात्र हैं।<br>
+            <strong>3. एक मोबाइल, एक आवेदन:</strong> एक मोबाइल नंबर से एक समय में केवल एक ही सक्रिय आवेदन किया जा सकता है।
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- KANNADA CONTENT (ಕನ್ನಡ)                                               -->
+    <!-- ===================================================================== -->
+    <div data-lang-content="kn">
+      <section class="hero-banner">
+        <h2>ನಿಮ್ಮ ಮೆಚ್ಚಿನ AI ಸಹಾಯಕವನ್ನು 3 ಸರಳ ಹಂತಗಳಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ</h2>
+        <p>
+          ಸೇವಾ ಸೇತು MCP ವ್ಯವಸ್ಥೆಯು Claude, ChatGPT ಅಥವಾ Gemini ನಂತಹ ಜನಪ್ರಿಯ AI ಸಹಾಯಕಗಳನ್ನು ಅಸ್ಸಾಂ ವೃದ್ಧಾಪ್ಯ ವೇತನ ಪೋರ್ಟಲ್‌ನೊಂದಿಗೆ ನೇರವಾಗಿ ಸಂವಹನ ನಡೆಸಲು ಅನುಮತಿಸುತ್ತದೆ.
+          ನಾಗರಿಕರು ಸರಳ ಮಾತಿನಲ್ಲಿ ಸುಲಭವಾಗಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು ಮತ್ತು ಬ್ಲಾಕ್ ಅಧಿಕಾರಿಗಳು ಅರ್ಜಿಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಪರಿಶೀಲಿಸಬಹುದು.
+        </p>
+      </section>
+
+      <!-- ಹಂತ 1: ಸರ್ವರ್ ಆಯ್ಕೆಮಾಡಿ -->
+      <h3 class="section-title">ಹಂತ 1: ನಿಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕ ಸರ್ವರ್ ಆಯ್ಕೆಮಾಡಿ</h3>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">👤</div>
+            <div class="card-title">ನಾಗರಿಕ ಸಹಾಯಕ ಸರ್ವರ್ (Citizen)</div>
+          </div>
+          <div class="badge-endpoint">http://&lt;your-host&gt;:8001/sse</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            ಹಿರಿಯ ನಾಗರಿಕರು, ಕುಟುಂಬಗಳು ಮತ್ತು ನಾಗರಿಕ ಸೇವಾ ಕೇಂದ್ರಗಳಿಗಾಗಿ:
+          </p>
+          <ul class="feature-list">
+            <li>ಅರ್ಹತೆಯನ್ನು ತಕ್ಷಣವೇ ಪರಿಶೀಲಿಸಿ (ವಯಸ್ಸು 60+ ಮತ್ತು ಮಾನ್ಯ ಬ್ಲಾಕ್).</li>
+            <li>ಪಿಂಚಣಿ ಅರ್ಜಿಯನ್ನು ಭರ್ತಿ ಮಾಡಲು ಹಂತ-ಹಂತದ ಮಾರ್ಗದರ್ಶನ.</li>
+            <li>ವೋಟರ್ ಐಡಿ ಅಥವಾ ವಯಸ್ಸಿನ ಪುರಾವೆ ದಾಖಲೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.</li>
+            <li>ಅರ್ಜಿಯ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಬಾಕಿ ಅರ್ಜಿಯನ್ನು ಹಿಂಪಡೆಯಿರಿ.</li>
+            <li><strong>ಸುರಕ್ಷತೆ:</strong> ಚಾಟ್‌ನಲ್ಲಿ ನಿಮ್ಮಿಂದ OTP ಕೇಳಲಾಗುವುದಿಲ್ಲ.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background: rgba(168, 85, 247, 0.15); color: var(--accent-purple);">🛡️</div>
+            <div class="card-title">ಬ್ಲಾಕ್ ಅಧಿಕಾರಿ ಸರ್ವರ್ (Officer)</div>
+          </div>
+          <div class="badge-endpoint">http://&lt;your-host&gt;:8002/sse</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            ಬ್ಲಾಕ್ ಅಭಿವೃದ್ಧಿ ಅಧಿಕಾರಿಗಳು ಮತ್ತು ಆಡಳಿತ ಸಿಬ್ಬಂದಿಗಾಗಿ:
+          </p>
+          <ul class="feature-list">
+            <li>15 ದಿನಗಳ ಶಾಸನಬದ್ಧ ಗಡುವಿನ ಆಧಾರದಲ್ಲಿ ಬಾಕಿ ಇರುವ ಅರ್ಜಿಗಳ ಪಟ್ಟಿಯನ್ನು ವೀಕ್ಷಿಸಿ.</li>
+            <li>ಸಂಕ್ಷಿಪ್ತ ಪಟ್ಟಿ — AI ಸಿಸ್ಟಂ ಮೆಮೊರಿ ಸಮಸ್ಯೆಯನ್ನು ತಡೆಯುತ್ತದೆ.</li>
+            <li>ಅರ್ಜಿದಾರರ ಪೂರ್ಣ ದಾಖಲೆಗಳು, ಬ್ಯಾಂಕ್ ವಿವರಗಳು ಮತ್ತು ಆಡಿಟ್ ಇತಿಹಾಸವನ್ನು ವೀಕ್ಷಿಸಿ.</li>
+            <li>ಸೂಕ್ತ ಕಾರಣ ದಾಖಲಿಸಿ ಅರ್ಜಿಯನ್ನು ಅನುಮೋದಿಸಿ (Approve) ಅಥವಾ ತಿರಸ್ಕರಿಸಿ (Reject).</li>
+            <li>ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಅರ್ಜಿ ಸಂಖ್ಯೆಯ ಮೂಲಕ ಹುಡುಕಿ.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ಹಂತ 2: ಟೋಕನ್ ಪಡೆಯಿರಿ -->
+      <h3 class="section-title">ಹಂತ 2: ನಿಮ್ಮ ಸುರಕ್ಷಿತ ಕೀಲಿಯನ್ನು (Bearer Token) ಪಡೆಯಿರಿ</h3>
+      <div class="card" style="margin-bottom: 2rem;">
+        <div style="display: flex; gap: 1rem; align-items: flex-start;">
+          <div style="font-size: 1.75rem;">🔑</div>
+          <div>
+            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem;">ದೃಢೀಕರಣ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?</div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">
+              ಸೇವಾ ಸೇತು ಸುರಕ್ಷಿತ OAuth 2.1 ಟೋಕನ್‌ಗಳನ್ನು ಬಳಸುತ್ತದೆ, ಇದರಿಂದ AI ಸಹಾಯಕವು <strong>ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ OTP ನೋಡದೆಯೇ</strong> ನಿಮ್ಮ ಪರವಾಗಿ ಕೆಲಸ ಮಾಡಬಹುದು:
+            </p>
+            <div class="grid-2" style="margin-bottom: 0;">
+              <div style="background: var(--code-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                <strong style="color: var(--accent-primary);">ನಾಗರಿಕರಿಗೆ:</strong>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                  ಅಧಿಕೃತ ಪೋರ್ಟಲ್ <a href="http://localhost:8000" target="_blank" style="color: var(--accent-primary);">http://localhost:8000</a> ಗೆ ಭೇಟಿ ನೀಡಿ, ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು SMS ಕೋಡ್ ಮೂಲಕ ಲಾಗಿನ್ ಆಗಿ ನಿಮ್ಮ ಟೋಕನ್ ಪಡೆಯಿರಿ.
+                </p>
+              </div>
+              <div style="background: var(--code-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                <strong style="color: var(--accent-purple);">ಅಧಿಕಾರಿಗಳಿಗೆ:</strong>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                  ಅಧಿಕಾರಿ ಪೋರ್ಟಲ್ <a href="http://localhost:8000/admin" target="_blank" style="color: var(--accent-purple);">http://localhost:8000/admin</a> ಗೆ ಲಾಗಿನ್ ಆಗಿ, <em>"Program Tokens"</em> ಕ್ಲಿಕ್ ಮಾಡಿ ನಿಮ್ಮ ಟೋಕನ್ ರಚಿಸಿಕೊಳ್ಳಿ.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ಹಂತ 3: AI ಆ್ಯಪ್‌ಗಳಿಗೆ ಸಂಪರ್ಕಿಸಿ -->
+      <h3 class="section-title">ಹಂತ 3: ನಿಮ್ಮ AI ಕ್ಲೈಂಟ್‌ನಲ್ಲಿ ಸೆಟಪ್ ಮಾಡಿ</h3>
+      
+      <div class="platform-tabs">
+        <button class="tab-trigger active" onclick="selectPlatform('claude')">🟣 Claude Desktop</button>
+        <button class="tab-trigger" onclick="selectPlatform('chatgpt')">🟢 ChatGPT</button>
+        <button class="tab-trigger" onclick="selectPlatform('gemini')">🔵 Google Gemini</button>
+        <button class="tab-trigger" onclick="selectPlatform('cursor')">💻 Cursor / VS Code</button>
+      </div>
+
+      <div id="panel-claude-kn" class="platform-panel active">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Claude Desktop ಕಾನ್ಫಿಗರೇಶನ್ ಫೈಲ್ ತೆರೆಯಿರಿ</div>
+            <div class="step-desc">ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಈ ಫೈಲ್ ಅನ್ನು ತೆರೆಯಿರಿ:</div>
+            <ul style="font-size: 0.85rem; color: var(--text-secondary); list-style: square; margin-left: 1.25rem;">
+              <li><strong>Windows:</strong> <code>%APPDATA%\Claude\claude_desktop_config.json</code></li>
+              <li><strong>macOS:</strong> <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+              <li><strong>Linux:</strong> <code>~/.config/Claude/claude_desktop_config.json</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">ಕೆಳಗಿನ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಸೇರಿಸಿ</div>
+            <div class="code-container">
+              <div class="code-header">
+                <span>claude_desktop_config.json</span>
+                <button class="copy-btn" onclick="copyCode('code-claude-kn')">ಕೋಡ್ ನಕಲಿಸಿ</button>
+              </div>
+              <pre><code id="code-claude-kn">{
+  "mcpServers": {
+    "sewasetu-citizen": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "http://localhost:8001/sse?token=YOUR_CITIZEN_TOKEN"
+      ]
+    },
+    "sewasetu-officer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "http://localhost:8002/sse?token=YOUR_OFFICER_TOKEN"
+      ]
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Claude Desktop ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ (Restart)</div>
+            <div class="step-desc">
+              Claude Desktop ಅನ್ನು ರೀಸ್ಟಾರ್ಟ್ ಮಾಡಿ. ಚಾಟ್ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಸುತ್ತಿಗೆಯ ಐಕಾನ್ (🔨) ಕಾಣಿಸುತ್ತದೆ, ಇದು ಸರ್ಕಾರಿ ಟೂಲ್ಸ್ ಸಕ್ರಿಯವಾಗಿರುವುದನ್ನು ದೃಢಪಡಿಸುತ್ತದೆ!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ಹಂತ 4: ಪ್ರಶ್ನೆಗಳ ಉದಾಹರಣೆ -->
+      <h3 class="section-title">ಹಂತ 4: ನೀವು AI ಸಹಾಯಕನನ್ನು ಏನು ಕೇಳಬಹುದು? (ಉದಾಹರಣೆಗಳು)</h3>
+      <div class="grid-2">
+        <div>
+          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-emerald);">ನಾಗರಿಕರಿಗಾಗಿ ಉದಾಹರಣೆಗಳು:</div>
+          <div class="prompt-box">
+            <div class="prompt-quote">"ನನಗೆ ವೃದ್ಧಾಪ್ಯ ವೇತನ ಸಿಗುತ್ತದೆಯೇ? ನನ್ನ ಜನ್ಮ ದಿನಾಂಕ 12/04/1954 ಮತ್ತು ನಾನು ಸೋನಾರಿಯಲ್ಲಿ ವಾಸಿಸುತ್ತಿದ್ದೇನೆ."</div>
+            <div class="prompt-meta">ವಯಸ್ಸು ಮತ್ತು ಬ್ಲಾಕ್ ಅರ್ಹತೆಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.</div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-quote">"ಮೊಬೈಲ್ ಸಂಖ್ಯೆ 9435012345 ಗಾಗಿ ನನ್ನ ಪಿಂಚಣಿ ಅರ್ಜಿಯ ಸ್ಥಿತಿ ತಿಳಿಸಿ."</div>
+            <div class="prompt-meta">ಅರ್ಜಿಯ ಪ್ರಸ್ತುತ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.</div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-quote">"ನನ್ನ SBI ಬ್ಯಾಂಕ್ ವಿವರಗಳು: ಖಾತೆ ಸಂಖ್ಯೆ 98765432101, IFSC: SBIN0003077. ದಯವಿಟ್ಟು ನನ್ನ ಫಾರ್ಮ್ ಸಲ್ಲಿಸಿ."</div>
+            <div class="prompt-meta">ಅರ್ಜಿಯ ಮುನ್ನೋಟವನ್ನು ತೋರಿಸಿ ದೃಢೀಕರಣದ ನಂತರ ಸಲ್ಲಿಸುತ್ತದೆ.</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-purple);">ಅಧಿಕಾರಿಗಳಿಗಾಗಿ ಉದಾಹರಣೆಗಳು:</div>
+          <div class="prompt-box officer">
+            <div class="prompt-quote">"ಸೋನಾರಿ ಬ್ಲಾಕ್‌ನಲ್ಲಿ 15 ದಿನಗಳ ಕಾಲಮಿತಿ ಹತ್ತಿರವಿರುವ ಬಾಕಿ ಅರ್ಜಿಗಳನ್ನು ತೋರಿಸಿ."</div>
+            <div class="prompt-meta">ಶಾಸನಬದ್ಧ ಗಡುವಿನ ಆಧಾರದಲ್ಲಿ ಬಾಕಿ ಅರ್ಜಿಗಳನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ.</div>
+          </div>
+          <div class="prompt-box officer">
+            <div class="prompt-quote">"ಅರ್ಜಿ ಸಂಖ್ಯೆ SSP26807123 ರ ಪೂರ್ಣ ವಿವರಗಳು ಮತ್ತು ದಾಖಲೆಗಳನ್ನು ತೆರೆಯಿರಿ."</div>
+            <div class="prompt-meta">ನ್ಯಾಯಾಂಗ ಪರಿಶೀಲನೆಗಾಗಿ ಅರ್ಜಿದಾರರ ಪೂರ್ಣ ಡಾಕ್ಯುಮೆಂಟ್ ತೆರೆಯುತ್ತದೆ.</div>
+          </div>
+          <div class="prompt-box officer">
+            <div class="prompt-quote">"ಅರ್ಜಿ #101 ಅನ್ನು ಅನುಮೋದಿಸಿ, ಟಿಪ್ಪಣಿ: ವೋಟರ್ ಕಾರ್ಡ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ, ವಯಸ್ಸು 72 ದೃಢಪಟ್ಟಿದೆ."</div>
+            <div class="prompt-meta">ಆಡಿಟ್ ಲಾಗ್‌ನಲ್ಲಿ ಕಾರಣ ದಾಖಲಿಸಿ ಅನುಮೋದಿಸುತ್ತದೆ.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ಸುರಕ್ಷತಾ ನಿಯಮಗಳು -->
+      <div class="alert-box">
+        <div class="alert-icon">🛡️</div>
+        <div>
+          <div class="alert-title">ಪ್ರಮುಖ ಸರ್ಕಾರಿ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು</div>
+          <div class="alert-text">
+            <strong>1. ಚಾಟ್‌ನಲ್ಲಿ OTP ಕೇಳುವುದಿಲ್ಲ:</strong> AI ನಿಮ್ಮಿಂದ ಎಂದಿಗೂ SMS ಕೋಡ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಕೇಳುವುದಿಲ್ಲ. ಎಲ್ಲಾ ಲಾಗಿನ್ ಪ್ರಕ್ರಿಯೆಗಳು ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಮಾತ್ರ ನಡೆಯುತ್ತವೆ.<br>
+            <strong>2. ವಯಸ್ಸು 60+ ವರ್ಷ ಮಾತ್ರ:</strong> 60 ವರ್ಷ ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ವಯಸ್ಸಿನ ನಾಗರಿಕರು ಮತ್ತು 6 ನಿಗದಿತ ಬ್ಲಾಕ್‌ಗಳ (ಸೋನಾರಿ, ರಾಜಾಪಾರ, ಧೇಮಾಜಿ ಪಾಥಾರ್, ಬೋರ್‌ಗಾಂವ್, ನಾಮ್ತಿ, ಖೇಲುವಾ) ನಿವಾಸಿಗಳಿಗೆ ಮಾತ್ರ ಅರ್ಹತೆ ಇರುತ್ತದೆ.<br>
+            <strong>3. ಒಂದು ಮೊಬೈಲ್‌ಗೆ ಒಂದು ಅರ್ಜಿ:</strong> ಒಂದು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗೆ ಒಂದೇ ಒಂದು ಸಕ್ರಿಯ ಅರ್ಜಿಯನ್ನು ಮಾತ್ರ ಸಲ್ಲಿಸಲು ಅನುಮತಿಸಲಾಗುತ್ತದೆ.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>Department of Social Welfare • Government of Purvanchal (Assam)</div>
+    <div>Sewa Setu MCP Production Release • Model Context Protocol 1.0</div>
+  </footer>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    // Language Switcher Function
+    function switchLanguage(lang) {
+      document.body.className = `lang-${lang}`;
+      
+      // Update active button state
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+      const activeBtn = document.getElementById(`btn-${lang}`);
+      if (activeBtn) activeBtn.classList.add("active");
+
+      // Save preference in localStorage
+      try {
+        localStorage.setItem("sewasetu_lang", lang);
+      } catch (e) {}
+    }
+
+    // Platform Tab Selector
+    function selectPlatform(platform) {
+      document.querySelectorAll(".tab-trigger").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".platform-panel").forEach(panel => panel.classList.remove("active"));
+
+      const targetTrigger = event.currentTarget;
+      if (targetTrigger) targetTrigger.classList.add("active");
+
+      const activePanel = document.getElementById(`panel-${platform}`);
+      if (activePanel) activePanel.classList.add("active");
+
+      // Also activate for non-en language panels if present
+      const currentLang = document.body.className.replace("lang-", "");
+      const langSpecificPanel = document.getElementById(`panel-${platform}-${currentLang}`);
+      if (langSpecificPanel) langSpecificPanel.classList.add("active");
+    }
+
+    // Code Copy Helper
+    function copyCode(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.innerText || el.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.currentTarget;
+        const orig = btn.textContent;
+        btn.textContent = "✓ Copied!";
+        btn.style.borderColor = "var(--accent-emerald)";
+        btn.style.color = "var(--accent-emerald)";
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.borderColor = "";
+          btn.style.color = "";
+        }, 2000);
+      });
+    }
+
+    // Initialize saved language or default to English
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const savedLang = localStorage.getItem("sewasetu_lang");
+        if (savedLang && ["en", "hi", "kn"].includes(savedLang)) {
+          switchLanguage(savedLang);
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>

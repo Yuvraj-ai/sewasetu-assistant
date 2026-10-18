@@ -3,7 +3,7 @@
 **Evaluation Target:** Dual-Isolated Model Context Protocol (MCP) Architecture  
 **Repository:** `sewasetu-assistant` (Invited reviewer: `harshnisar`)  
 **Deployment Date:** October 2026  
-**Test Suite Status:** 92 passed across mcp/tests/ and tests/ (89 in mcp/tests + 3 in tests; 100% Pass Rate)  
+**Test Suite Status:** 94 passed across mcp/tests/ and tests/ (91 in mcp/tests + 3 in tests; 100% Pass Rate)  
 **Live Eval Suite Status:** 10/10 Scenarios Verified with Deterministic Database Proofs  
 
 ---
@@ -18,6 +18,7 @@
 | **Officer Judicial Portal** | `http://localhost:8000/admin` | HTTP Basic Auth (Officer Credentials) |
 | **Evaluation Benchmark Dashboard** | `http://localhost:8001/eval-dashboard` | Public Operator View (Zero Auth required) |
 | **Evaluation Benchmark API** | `http://localhost:8001/api/evals/results` | JSON payload (Pass rate, transcripts, DB proofs) |
+| **Multilingual AI Client Setup Guide** | `http://localhost:8001/mcp-guide` | Public Guide in English, Hindi, Kannada |
 | **Simulated SMS Gateway** | `http://localhost:8000/__gateway/` | Proxied gateway debugger |
 
 ### 1.2 Officer Login Credentials
@@ -97,12 +98,12 @@ Expected output:
 }
 ```
 
-### Step 3: Run Full Automated Test Suite (92 Tests)
-Run the regression test suite across citizen tools, officer tools, auth/database commons, evaluation harness, dashboard UI, and infrastructure scaffolding:
+### Step 3: Run Full Automated Test Suite (94 Tests)
+Run the regression test suite across citizen tools, officer tools, auth/database commons, evaluation harness, dashboard UI, multilingual setup guide, and infrastructure scaffolding:
 ```bash
 uv run --with pyyaml --with "pyjwt[crypto]" --with psycopg2-binary --with requests --with pytest --with mcp --with fastapi pytest mcp/tests/ tests/ -v
 ```
-**Test Result:** `92 passed across mcp/tests/ and tests/ (89 in mcp/tests + 3 in tests)` (100% pass rate).
+**Test Result:** `94 passed across mcp/tests/ and tests/ (91 in mcp/tests + 3 in tests)` (100% pass rate).
 
 ---
 
@@ -132,9 +133,10 @@ All 10 scenarios are benchmarked with turn-by-turn transcripts, tool call latenc
 * **3-Minute Loom Walkthrough Script:** [`docs/LOOM-SCRIPT.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/LOOM-SCRIPT.md)  
   *Comprehensive video recording script covering architecture, dual MCPs, live dashboard walkthrough, attack defenses, and key learnings.*
 * **Interactive Evaluation Dashboard:** Accessible at `http://localhost:8001/eval-dashboard` with live AJAX re-runs and before/after database proofs.
+* **Multilingual AI Client Setup Guide:** Accessible at `http://localhost:8001/mcp-guide` (English, Hindi, and Kannada) with interactive tabs and code snippets for Claude, ChatGPT, Gemini, and Cursor.
+* **Complete Operational & Deployment Manual:** [`MANUAL.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/MANUAL.md)
 * **System Architecture Specification:** [`docs/superpowers/specs/2026-10-18-sewasetu-mcp-design.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/superpowers/specs/2026-10-18-sewasetu-mcp-design.md)
 * **Step-by-Step Implementation Plan:** [`docs/superpowers/plans/2026-10-18-sewasetu-mcp-implementation.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/superpowers/plans/2026-10-18-sewasetu-mcp-implementation.md)
-* **Complete Operational & Deployment Manual:** [`MANUAL.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/MANUAL.md)
 
 ---
 

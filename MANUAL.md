@@ -77,6 +77,7 @@ flowchart TD
 | **Citizen MCP Server** | `8001` | Streamable HTTP (`/sse`) | MCP tools for citizen self-service | Bearer Token (`scope: citizen`) |
 | **Eval Dashboard** | `8001` | HTTP (`/eval-dashboard`) | Interactive 10-scenario evaluation UI | None (Public operator observability) |
 | **Eval Results API** | `8001` | HTTP (`/api/evals/*`) | Evaluation execution & history JSON | None |
+| **Multilingual Setup Guide** | `8001` | HTTP (`/mcp-guide`) | User setup guide (EN, HI, KN) for AI clients | None (Public access) |
 | **Block Officer MCP** | `8002` | Streamable HTTP (`/sse`) | MCP tools for queue triage & decisions | Bearer Token (`scope: officer`) |
 | **PostgreSQL Database** | `5432` | TCP (Postgres Wire) | Production database (~100k seed records) | User: `sewasetu` / Pass: `sewasetu123` |
 
@@ -418,7 +419,7 @@ Expected output:
 
 ---
 
-## 7. Part V: Automated Regression Testing (92 Test Suite)
+## 7. Part V: Automated Regression Testing (94 Test Suite)
 
 The test suite covers:
 * `tests/test_scaffolding.py`: Docker Compose, port bindings, and directory integrity (3 tests).
@@ -426,11 +427,11 @@ The test suite covers:
 * `mcp/tests/test_citizen_tools.py`: Eligibility gatekeeper, draft validator, document upload, atomic submission (20 tests).
 * `mcp/tests/test_officer_tools.py`: SLA queue triage, context window clamping $\le 25$, dossier review, judicial decisions (18 tests).
 * `mcp/tests/test_eval_harness.py`: 10 evaluation scenarios, transcript capture, SQL assertions (18 tests).
-* `mcp/tests/test_dashboard_ui.py`: `/eval-dashboard` route, `/api/evals/*` endpoints, concurrency lock (10 tests).
+* `mcp/tests/test_dashboard_ui.py`: `/eval-dashboard` route, `/mcp-guide` multilingual guide, `/api/evals/*` endpoints, concurrency lock (12 tests).
 
 ### Option A: Run Tests Inside Docker Container
 ```bash
-# Run the 89 MCP unit and integration tests
+# Run the 91 MCP unit and integration tests
 docker compose exec -T mcp pytest tests/ -v
 
 # Run the 3 scaffolding tests on host
@@ -448,11 +449,11 @@ pytest mcp/tests/ tests/ -v
 
 Expected output summary:
 ```text
-============================== 89 passed in 5.50s ==============================
+============================== 91 passed in 5.10s ==============================
 ...
 Ran 3 tests in 0.012s
 OK
-Total: 92 passed, 0 failed (100% pass rate)
+Total: 94 passed, 0 failed (100% pass rate)
 ```
 
 ---

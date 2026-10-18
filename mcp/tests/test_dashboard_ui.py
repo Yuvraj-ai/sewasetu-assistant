@@ -254,3 +254,38 @@ def test_render_dashboard_html_file_missing_fallback():
         html = render_dashboard_html()
         assert "Error" in html
         assert "not found" in html
+
+
+# ---------------------------------------------------------------------------
+# Test 5: Multilingual Setup Guide Endpoint (/mcp-guide & /guide)
+# ---------------------------------------------------------------------------
+
+def test_mcp_guide_html_rendered_with_three_languages(standalone_client):
+    """Verify /mcp-guide and /guide return 200 with English, Hindi, and Kannada sections."""
+    for path in ("/mcp-guide", "/guide"):
+        response = standalone_client.get(path)
+        assert response.status_code == 200
+        html = response.text
+        # Verify title and brand
+        assert "Sewa Setu" in html
+        assert "Model Context Protocol" in html
+        # Verify 3 language toggles and content
+        assert "English" in html
+        assert "हिन्दी" in html
+        assert "ಕನ್ನಡ" in html
+        # Verify key client sections
+        assert "Claude Desktop" in html
+        assert "ChatGPT" in html
+        assert "Gemini" in html
+        assert "8001/sse" in html
+        assert "8002/sse" in html
+
+
+def test_mcp_guide_unauthenticated_on_citizen_server(citizen_server_client):
+    """Verify /mcp-guide is accessible publicly on citizen port 8001 without Bearer token."""
+    response = citizen_server_client.get("/mcp-guide")
+    assert response.status_code == 200
+    assert "Sewa Setu" in response.text
+    assert "English" in response.text
+    assert "हिन्दी" in response.text
+    assert "ಕನ್ನಡ" in response.text

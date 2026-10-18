@@ -39,6 +39,7 @@ logger = logging.getLogger("mcp.evals.dashboard_api")
 
 TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
 DASHBOARD_HTML_PATH = TEMPLATE_DIR / "dashboard.html"
+GUIDE_HTML_PATH = TEMPLATE_DIR / "mcp_guide.html"
 
 router = APIRouter(tags=["eval-dashboard"])
 
@@ -95,10 +96,29 @@ def render_dashboard_html() -> str:
     return template_content.replace("__INITIAL_DATA__", safe_initial_json, 1)
 
 
+def render_guide_html() -> str:
+    """Read mcp_guide.html multilingual setup guide template."""
+    if not GUIDE_HTML_PATH.exists():
+        return (
+            "<!DOCTYPE html><html><body><h1>Error</h1><p>mcp_guide.html template not found at "
+            f"{GUIDE_HTML_PATH}</p></body></html>"
+        )
+    with open(GUIDE_HTML_PATH, "r", encoding="utf-8") as f:
+        return f.read()
+
+
 @router.get("/eval-dashboard", response_class=HTMLResponse)
 async def get_dashboard():
     """Render the Sewa Setu Evaluation Dashboard HTML interface."""
     html_content = render_dashboard_html()
+    return HTMLResponse(content=html_content, status_code=200)
+
+
+@router.get("/mcp-guide", response_class=HTMLResponse)
+@router.get("/guide", response_class=HTMLResponse)
+async def get_mcp_guide():
+    """Render the multilingual user setup guide for Claude, ChatGPT, Gemini in English, Hindi, and Kannada."""
+    html_content = render_guide_html()
     return HTMLResponse(content=html_content, status_code=200)
 
 
