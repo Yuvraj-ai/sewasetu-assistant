@@ -44,7 +44,28 @@ services:
     expose:
       - "8025"
 
+  mcp:
+    build: ./mcp
+    ports:
+      - "8001:8001"
+      - "8002:8002"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: sewasetu
+      DB_USER: sewasetu
+      DB_PASSWORD: sewasetu123
+      PORTAL_URL: http://app:8000
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8000}
+      UPLOAD_DIR: /var/sewasetu/uploads
+    depends_on:
+      - db
+      - app
+    volumes:
+      - uploads:/var/sewasetu/uploads
+
 volumes:
   pgdata:
   uploads:
   applogs:
+
