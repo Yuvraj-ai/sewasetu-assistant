@@ -83,11 +83,22 @@ flowchart TD
 
 ### 1.2 Access Credentials & Secrets
 
-* **Officer Portal Username:** `admin`
-* **Officer Portal Password:** Configurable via `ADMIN_PASSWORD` (default: `admin123`)
-* **PostgreSQL Database:** `sewasetu`
-* **PostgreSQL Username:** `sewasetu`
-* **PostgreSQL Password:** `sewasetu123`
+* **Officer Portal (Production - Render):**
+  - **URL:** `https://sewasetu-portal-rlsy.onrender.com/admin`
+  - **Username:** `Aadmin`
+  - **Password:** `@dm1n@I23`
+* **Officer Portal (Local Development):**
+  - **URL:** `http://localhost:8000/admin`
+  - **Username:** `admin`
+  - **Password:** Configurable via `ADMIN_PASSWORD` (default: `admin123`)
+* **PostgreSQL Database (Render Cloud):**
+  - **Host:** `dpg-dbah6fbbc2fs73bcpbi0-a.singapore-postgres.render.com`
+  - **Database:** `sewasetu_fzez`
+  - **Username:** `sewasetu`
+* **PostgreSQL Database (Local Docker):**
+  - **Database:** `sewasetu`
+  - **Username:** `sewasetu`
+  - **Password:** `sewasetu123`
 * **Citizen Status Portal Password Format:** Date of birth in `DDMMYYYY` format (e.g., `12041954` for `12/04/1954`)
 
 ---

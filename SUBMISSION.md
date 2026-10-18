@@ -13,17 +13,23 @@
 ### 1.1 Web Portal & Interfaces
 | Service | URL | Authentication / Access |
 | :--- | :--- | :--- |
-| **Official Citizen Portal** | `http://localhost:8000` | Public / Citizen sign-in via OTP |
-| **Citizen Status Portal** | `http://localhost:8000/status` | Mobile Number + DOB (`DDMMYYYY`) |
-| **Officer Judicial Portal** | `http://localhost:8000/admin` | HTTP Basic Auth (Officer Credentials) |
+| **Live Production Portal (Render)** | `https://sewasetu-portal-rlsy.onrender.com/` | Public cloud deployment with AI banners |
+| **Live Officer Portal (Render)** | `https://sewasetu-portal-rlsy.onrender.com/admin` | Login (`Aadmin` / `@dm1n@I23`) |
+| **Official Citizen Portal (Local)** | `http://localhost:8000` | Public / Citizen sign-in via OTP |
+| **Citizen Status Portal (Local)** | `http://localhost:8000/status` | Mobile Number + DOB (`DDMMYYYY`) |
+| **Officer Judicial Portal (Local)** | `http://localhost:8000/admin` | HTTP Basic Auth (`admin` / `admin123`) |
 | **Evaluation Benchmark Dashboard** | `http://localhost:8001/eval-dashboard` | Public Operator View (Zero Auth required) |
 | **Evaluation Benchmark API** | `http://localhost:8001/api/evals/results` | JSON payload (Pass rate, transcripts, DB proofs) |
 | **Multilingual AI Client Setup Guide** | `http://localhost:8001/mcp-guide` | Public Guide in English, Hindi, Kannada |
 | **Simulated SMS Gateway** | `http://localhost:8000/__gateway/` | Proxied gateway debugger |
 
 ### 1.2 Officer Login Credentials
-* **Username:** `admin`
-* **Password:** `admin123` *(configured via `ADMIN_PASSWORD=admin123`)*
+* **Production (Render Cloud):**
+  - **Username:** `Aadmin`
+  - **Password:** `@dm1n@I23`
+* **Local Development (Docker Compose):**
+  - **Username:** `admin`
+  - **Password:** `admin123` *(configurable via `ADMIN_PASSWORD`)*
 * **Role:** Block Development Officer / Judicial Review Administrator
 
 ### 1.3 MCP Server Endpoints (Streamable HTTP / SSE)

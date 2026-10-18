@@ -62,18 +62,18 @@ sewasetu-ai-handout/
 
 ## 2. Key System Endpoints & Live URLs
 
-| Service / Interface | Local URL | Description & Access |
-| :--- | :--- | :--- |
-| **Official Citizen Portal** | `http://localhost:8000` | Citizen web portal with new **AI Assistant Application Banner** |
-| **Citizen Status Portal** | `http://localhost:8000/status` | Mobile + Password (`DDMMYYYY`) to track/withdraw application |
-| **Officer Portal** | `http://localhost:8000/admin` | Login (`admin` / `admin123`) with new **Officer AI Triage Banner** |
-| **Officer Program Tokens** | `http://localhost:8000/admin/tokens` | Admin interface to mint long-lived RS256 officer bearer tokens |
-| **Evaluation Dashboard** | `http://localhost:8001/eval-dashboard` | Real-time benchmark metrics, chat transcripts, & SQL proofs |
-| **Multilingual AI Guide** | `http://localhost:8001/mcp-guide` | Setup instructions in **English, Hindi, and Kannada** |
-| **Citizen-Specific Guide** | `http://localhost:8001/mcp-guide?role=citizen` | Direct guide for applicants using Claude, ChatGPT, Gemini |
-| **Officer-Specific Guide** | `http://localhost:8001/mcp-guide?role=officer` | Direct guide for officers triaging queues with AI |
-| **Citizen MCP Server** | `http://localhost:8001/sse` | Streamable HTTP/SSE for citizen AI clients (`scope: citizen`) |
-| **Block Officer MCP** | `http://localhost:8002/sse` | Streamable HTTP/SSE for officer AI clients (`scope: officer`) |
+| Service / Interface | Production URL (Render) | Local URL | Description & Access |
+| :--- | :--- | :--- | :--- |
+| **Official Citizen Portal** | `https://sewasetu-portal-rlsy.onrender.com/` | `http://localhost:8000` | Citizen portal with **AI Application Banner** |
+| **Citizen Status Portal** | `https://sewasetu-portal-rlsy.onrender.com/status` | `http://localhost:8000/status` | Mobile + DOB (`DDMMYYYY`) to track application |
+| **Officer Portal** | `https://sewasetu-portal-rlsy.onrender.com/admin` | `http://localhost:8000/admin` | Officer Login (Prod: `Aadmin` / `@dm1n@I23` \| Local: `admin` / `admin123`) |
+| **Officer Program Tokens** | `https://sewasetu-portal-rlsy.onrender.com/admin/tokens` | `http://localhost:8000/admin/tokens` | Admin interface to mint RS256 officer bearer tokens |
+| **Evaluation Dashboard** | *(Configured on MCP service)* | `http://localhost:8001/eval-dashboard` | Real-time benchmark metrics, transcripts, & SQL proofs |
+| **Multilingual AI Guide** | *(Configured on MCP service)* | `http://localhost:8001/mcp-guide` | Setup instructions in **English, Hindi, and Kannada** |
+| **Citizen-Specific Guide** | *(Configured on MCP service)* | `http://localhost:8001/mcp-guide?role=citizen` | Direct guide for applicants using Claude, ChatGPT, Gemini |
+| **Officer-Specific Guide** | *(Configured on MCP service)* | `http://localhost:8001/mcp-guide?role=officer` | Direct guide for officers triaging queues with AI |
+| **Citizen MCP Server** | *(Configured on MCP service)* | `http://localhost:8001/sse` | Streamable HTTP/SSE for citizen AI clients (`scope: citizen`) |
+| **Block Officer MCP** | *(Configured on MCP service)* | `http://localhost:8002/sse` | Streamable HTTP/SSE for officer AI clients (`scope: officer`) |
 | **Simulated SMS Gateway** | `http://localhost:8000/__gateway/` | Inspect telecom OTPs and dispatch logs (carrier latency simulation) |
 
 ---
