@@ -17,11 +17,22 @@ def now_ist() -> datetime:
 
 
 # Database Configuration
-DB_HOST = os.environ.get("DB_HOST", "db")
-DB_PORT = int(os.environ.get("DB_PORT", "5432"))
-DB_NAME = os.environ.get("DB_NAME", "sewasetu")
-DB_USER = os.environ.get("DB_USER", "sewasetu")
-DB_PASSWORD = os.environ.get("DB_PASSWORD", "sewasetu123")
+_DATABASE_URL = os.environ.get("DATABASE_URL")
+if _DATABASE_URL:
+    from urllib.parse import urlparse
+    _parsed = urlparse(_DATABASE_URL)
+    DB_HOST = _parsed.hostname or os.environ.get("DB_HOST", "db")
+    DB_PORT = _parsed.port or int(os.environ.get("DB_PORT", "5432"))
+    DB_NAME = (_parsed.path or "").lstrip("/") or os.environ.get("DB_NAME", "sewasetu")
+    DB_USER = _parsed.username or os.environ.get("DB_USER", "sewasetu")
+    DB_PASSWORD = _parsed.password or os.environ.get("DB_PASSWORD", "sewasetu123")
+else:
+    DB_HOST = os.environ.get("DB_HOST", "db")
+    DB_PORT = int(os.environ.get("DB_PORT", "5432"))
+    DB_NAME = os.environ.get("DB_NAME", "sewasetu")
+    DB_USER = os.environ.get("DB_USER", "sewasetu")
+    DB_PASSWORD = os.environ.get("DB_PASSWORD", "sewasetu123")
+
 DB_POOL_MIN_CONN = int(os.environ.get("DB_POOL_MIN_CONN", "1"))
 DB_POOL_MAX_CONN = int(os.environ.get("DB_POOL_MAX_CONN", "10"))
 
