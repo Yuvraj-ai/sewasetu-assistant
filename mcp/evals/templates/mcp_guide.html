@@ -1734,10 +1734,27 @@
           selectPlatform(savedPlatform);
         }
 
-        // 4. Portal Link Init (Render detection)
+        // 4. Portal Link & Endpoint Init (Render environment detection)
         if (window.location.hostname.includes('onrender.com')) {
           const pLink = document.getElementById('portal-nav-link');
           if (pLink) pLink.href = 'https://sewasetu-portal-rlsy.onrender.com';
+
+          // Dynamically rewrite localhost portal links to live production Render portal
+          document.querySelectorAll('a[href*="localhost:8000"]').forEach(a => {
+            a.href = a.href.replace('http://localhost:8000', 'https://sewasetu-portal-rlsy.onrender.com');
+            if (a.textContent.includes('localhost:8000')) {
+              a.textContent = a.textContent.replace('http://localhost:8000', 'https://sewasetu-portal-rlsy.onrender.com');
+            }
+          });
+
+          // Dynamically rewrite code blocks from localhost to live Render endpoints
+          document.querySelectorAll('code').forEach(el => {
+            if (el.children.length === 0) {
+              el.textContent = el.textContent
+                .replace(/http:\/\/localhost:8001\/sse/g, 'https://sewasetu-mcp-81hv.onrender.com/sse')
+                .replace(/http:\/\/localhost:8002\/sse/g, 'https://sewasetu-mcp-81hv.onrender.com/sse');
+            }
+          });
         }
       } catch (e) {}
     });

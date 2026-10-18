@@ -44,7 +44,7 @@
 
 ### Segment 3: Invented Personas, Attack Defenses & Live /eval-dashboard (1:15 – 2:15 | 60 seconds)
 
-**[SCREEN: Browser showing live `http://localhost:8001/eval-dashboard`. Modern Assam-themed administrative UI with 100% Pass Rate KPI banner]**
+**[SCREEN: Browser showing live `https://sewasetu-mcp-81hv.onrender.com/eval-dashboard` (or local `http://localhost:8001/eval-dashboard`). Modern Assam-themed administrative UI with 100% Pass Rate KPI banner]**
 
 > **[1:15 - 1:35] Presenter:**  
 > "Now let's look at how we tested this. We built a live Evaluation Dashboard at `/eval-dashboard` that benchmarked 10 distinct, deeply specific conversational scenarios against deterministic database state proofs.
@@ -77,16 +77,16 @@
 
 > **[2:40 - 3:00] Presenter:**  
 > "With more time, our next milestone would be implementing event-driven bidirectional SSE streaming using PostgreSQL LISTEN/NOTIFY, pushing proactive SLA warnings directly into the officer's assistant session before deemed-approval triggers.
-> All endpoints, test credentials, and our complete test suite of 89 passing unit tests are documented in `SUBMISSION.md`.
+> All endpoints, production and local credentials (Officer: `Aadmin` / `@dm1n@I23` on Render, `admin` / `admin123` locally), and our complete test suite of 94 passing automated tests are documented in `SUBMISSION.md`.
 > Thank you, and we look forward to your evaluation!"
 
 ---
 
 ## Recording Checklist for the Presenter
-- [ ] Confirm Docker stack is running: `docker compose ps` displays 5 services up.
+- [ ] Confirm Docker stack is running: `docker compose ps` displays 5 services up (or production services live on Render).
 - [ ] Browser tabs open:
-  - Tab 1: `http://localhost:8001/eval-dashboard`
-  - Tab 2: `http://localhost:8000/admin` (Officer portal)
-  - Tab 3: Terminal with VS Code / Editor showing `docs/DESIGN-NOTE.md`
+  - Tab 1: Live Evaluation Dashboard: `https://sewasetu-mcp-81hv.onrender.com/eval-dashboard` (or local `http://localhost:8001/eval-dashboard`)
+  - Tab 2: Live Officer Admin Portal: `https://sewasetu-portal-rlsy.onrender.com/admin` (Officer: `Aadmin` / `@dm1n@I23` or local `http://localhost:8000/admin`)
+  - Tab 3: Terminal with VS Code / Editor showing `docs/DESIGN-NOTE.md` and `SUBMISSION.md`
 - [ ] Audio check: clear microphone input, no background noise.
 - [ ] Click "Run Live Evaluations" at timecode 1:35 to showcase dynamic AJAX reload.

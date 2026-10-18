@@ -31,7 +31,7 @@ To solve this, we architected two independent Model Context Protocol (MCP) serve
 ### 3. Strict OAuth 2.1 Zero-OTP Boundary with Identity Claims Extraction
 * **The Decision:** Under government security mandates, AI assistants must never solicit, handle, or store citizen one-time passwords (OTPs) or officer passwords within dialogue turns. We implemented RFC 8414 OAuth 2.1 discovery and cryptographic RS256 JWT verification:
   - Authentication occurs strictly on the official portal UI (`/oauth/authorize`). Once verified, the portal issues an RS256-signed JWT bearing `sub: citizen:<mobile>` or `sub: officer:<username>`.
-  - The MCP servers validate signatures asynchronously against `http://app:8000/.well-known/jwks.json`.
+  - The MCP servers validate signatures asynchronously against `/.well-known/jwks.json` (`http://app:8000/.well-known/jwks.json` in local Docker, or `PORTAL_BASE_URL` in cloud production).
   - In citizen tool execution, the citizen's mobile number is extracted exclusively from the cryptographically verified `sub` claim.
 * **Why It Mattered:** This completely eliminates Insecure Direct Object Reference (IDOR) attacks. Even if a citizen prompt says *"Withdraw application #102 belonging to mobile 9123456780"*, the backend ignores user-supplied mobile parameters and enforces that `application.mobile == jwt.sub.mobile`. If they differ, the transaction aborts with HTTP 403. A citizen cannot view, mutate, or withdraw any dossier other than their own.
 
