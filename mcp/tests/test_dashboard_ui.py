@@ -261,8 +261,8 @@ def test_render_dashboard_html_file_missing_fallback():
 # ---------------------------------------------------------------------------
 
 def test_mcp_guide_html_rendered_with_three_languages(standalone_client):
-    """Verify /mcp-guide and /guide return 200 with English, Hindi, and Kannada sections."""
-    for path in ("/mcp-guide", "/guide"):
+    """Verify /mcp-guide, /guide, /guide/citizen, and /guide/officer return 200 with English, Hindi, and Kannada sections."""
+    for path in ("/mcp-guide", "/guide", "/guide/citizen", "/guide/officer"):
         response = standalone_client.get(path)
         assert response.status_code == 200
         html = response.text

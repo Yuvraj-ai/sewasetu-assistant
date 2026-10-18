@@ -488,6 +488,85 @@
       display: inline;
     }
 
+    
+    /* Role Filter Bar */
+    .role-bar {
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1.5rem;
+      position: sticky;
+      top: 73px;
+      z-index: 90;
+      backdrop-filter: blur(8px);
+    }
+
+    .role-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .role-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .role-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .role-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+
+    .role-pill.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0284c7;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+    }
+
+    .role-pill.officer.active {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+    }
+
+    /* Role Filtering Logic */
+    body.role-citizen [data-role="officer"] {
+      display: none !important;
+    }
+
+    body.role-officer [data-role="citizen"] {
+      display: none !important;
+    }
+
+    body.role-citizen .grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    body.role-officer .grid-2 {
+      grid-template-columns: 1fr;
+    }
+
     /* Footer */
     footer {
       max-width: 1100px;
@@ -535,6 +614,24 @@
     </div>
   </header>
 
+  <!-- Role Filter Sub-Navigation -->
+  <div class="role-bar">
+    <div class="role-bar-inner">
+      <div class="role-pills" role="tablist">
+        <button class="role-pill active" id="role-pill-all" onclick="selectRole('all')">
+          🌐 <span data-lang-inline="en">All Guides</span><span data-lang-inline="hi">सभी मार्गदर्शिकाएँ</span><span data-lang-inline="kn">ಎಲ್ಲಾ ಮಾರ್ಗದರ್ಶಿಗಳು</span>
+        </button>
+        <button class="role-pill" id="role-pill-citizen" onclick="selectRole('citizen')">
+          👤 <span data-lang-inline="en">Citizen Guide (Apply with AI)</span><span data-lang-inline="hi">नागरिक मार्गदर्शिका (AI से आवेदन)</span><span data-lang-inline="kn">ನಾಗರಿಕ ಮಾರ್ಗದರ್ಶಿ (AI ಮೂಲಕ ಅರ್ಜಿ)</span>
+        </button>
+        <button class="role-pill officer" id="role-pill-officer" onclick="selectRole('officer')">
+          🛡️ <span data-lang-inline="en">Block Officer Guide (Triage with AI)</span><span data-lang-inline="hi">अधिकारी मार्गदर्शिका (AI से समीक्षा)</span><span data-lang-inline="kn">ಅಧಿಕಾರಿ ಮಾರ್ಗದರ್ಶಿ (AI ಮೂಲಕ ಪರಿಶೀಲನೆ)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
   <!-- Main Content Wrapper -->
   <main>
 
@@ -553,7 +650,7 @@
       <!-- Section: Choose Your Server -->
       <h3 class="section-title">Step 1: Choose Your MCP Server</h3>
       <div class="grid-2">
-        <div class="card">
+        <div class="card" data-role="citizen">
           <div class="card-header">
             <div class="card-icon">👤</div>
             <div class="card-title">Citizen Assistant Server</div>
@@ -571,7 +668,7 @@
           </ul>
         </div>
 
-        <div class="card">
+        <div class="card" data-role="officer">
           <div class="card-header">
             <div class="card-icon" style="background: rgba(168, 85, 247, 0.15); color: var(--accent-purple);">🛡️</div>
             <div class="card-title">Block Officer Server</div>
@@ -602,17 +699,17 @@
             </p>
             <div class="grid-2" style="margin-bottom: 0;">
               <div style="background: var(--code-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
-                <strong style="color: var(--accent-primary);">For Citizens:</strong>
+                <div data-role="citizen"><strong style="color: var(--accent-primary);">For Citizens:</strong>
                 <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
                   Sign in at <a href="http://localhost:8000" target="_blank" style="color: var(--accent-primary);">http://localhost:8000</a> with your mobile number and SMS code. Under your account settings, you will find your Citizen Bearer Token.
                 </p>
               </div>
               <div style="background: var(--code-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
-                <strong style="color: var(--accent-purple);">For Officers:</strong>
+                <div data-role="officer"><strong style="color: var(--accent-purple);">For Officers:</strong>
                 <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
                   Log into the Officer Portal at <a href="http://localhost:8000/admin" target="_blank" style="color: var(--accent-purple);">http://localhost:8000/admin</a>, click <em>"Program Tokens"</em>, enter a label (e.g. "Claude Officer"), and copy your long-lived token.
                 </p>
-              </div>
+              </div></div>
             </div>
           </div>
         </div>
@@ -778,7 +875,7 @@
       <h3 class="section-title">Step 4: Sample Questions to Ask the AI</h3>
       <div class="grid-2">
         <div>
-          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-emerald);">Citizen Prompts:</div>
+          <div data-role="citizen"><div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-emerald);">Citizen Prompts:</div>
           <div class="prompt-box">
             <div class="prompt-quote">"Can I get the Old Age Pension? I was born on 12/04/1954 and reside in Sonari block."</div>
             <div class="prompt-meta">Triggers check_eligibility to verify age (60+) and scheme block.</div>
@@ -794,7 +891,7 @@
         </div>
 
         <div>
-          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-purple);">Officer Prompts:</div>
+          </div><div data-role="officer"><div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-purple);">Officer Prompts:</div>
           <div class="prompt-box officer">
             <div class="prompt-quote">"Show me the pending applications in Sonari block that are close to the 15-day deadline."</div>
             <div class="prompt-meta">Triggers list_pending_applications with SLA urgency filtering.</div>
@@ -839,7 +936,7 @@
       <!-- चरण 1: अपना सर्वर चुनें -->
       <h3 class="section-title">चरण 1: अपनी आवश्यकता के अनुसार सर्वर चुनें</h3>
       <div class="grid-2">
-        <div class="card">
+        <div class="card" data-role="citizen">
           <div class="card-header">
             <div class="card-icon">👤</div>
             <div class="card-title">नागरिक सहायक सर्वर (Citizen)</div>
@@ -857,7 +954,7 @@
           </ul>
         </div>
 
-        <div class="card">
+        <div class="card" data-role="officer">
           <div class="card-header">
             <div class="card-icon" style="background: rgba(168, 85, 247, 0.15); color: var(--accent-purple);">🛡️</div>
             <div class="card-title">ब्लॉक अधिकारी सर्वर (Officer)</div>
@@ -976,7 +1073,7 @@
       <h3 class="section-title">चरण 4: आप AI से क्या पूछ सकते हैं? (उदाहरण)</h3>
       <div class="grid-2">
         <div>
-          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-emerald);">नागरिकों के लिए उदाहरण:</div>
+          <div data-role="citizen"><div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-emerald);">नागरिकों के लिए उदाहरण:</div>
           <div class="prompt-box">
             <div class="prompt-quote">"क्या मुझे वृद्धावस्था पेंशन मिल सकती है? मेरी जन्मतिथि 12/04/1954 है और मैं सोनारी में रहता हूँ।"</div>
             <div class="prompt-meta">पात्रता और ब्लॉक की जांच करता है।</div>
@@ -992,7 +1089,7 @@
         </div>
 
         <div>
-          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-purple);">अधिकारियों के लिए उदाहरण:</div>
+          </div><div data-role="officer"><div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-purple);">अधिकारियों के लिए उदाहरण:</div>
           <div class="prompt-box officer">
             <div class="prompt-quote">"सोनारी ब्लॉक में 15 दिनों की सीमा के करीब पहुंचे लंबित आवेदन दिखाएं।"</div>
             <div class="prompt-meta">समय सीमा के आधार पर कतार प्रदर्शित करता है।</div>
@@ -1037,7 +1134,7 @@
       <!-- ಹಂತ 1: ಸರ್ವರ್ ಆಯ್ಕೆಮಾಡಿ -->
       <h3 class="section-title">ಹಂತ 1: ನಿಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕ ಸರ್ವರ್ ಆಯ್ಕೆಮಾಡಿ</h3>
       <div class="grid-2">
-        <div class="card">
+        <div class="card" data-role="citizen">
           <div class="card-header">
             <div class="card-icon">👤</div>
             <div class="card-title">ನಾಗರಿಕ ಸಹಾಯಕ ಸರ್ವರ್ (Citizen)</div>
@@ -1055,7 +1152,7 @@
           </ul>
         </div>
 
-        <div class="card">
+        <div class="card" data-role="officer">
           <div class="card-header">
             <div class="card-icon" style="background: rgba(168, 85, 247, 0.15); color: var(--accent-purple);">🛡️</div>
             <div class="card-title">ಬ್ಲಾಕ್ ಅಧಿಕಾರಿ ಸರ್ವರ್ (Officer)</div>
@@ -1174,7 +1271,7 @@
       <h3 class="section-title">ಹಂತ 4: ನೀವು AI ಸಹಾಯಕನನ್ನು ಏನು ಕೇಳಬಹುದು? (ಉದಾಹರಣೆಗಳು)</h3>
       <div class="grid-2">
         <div>
-          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-emerald);">ನಾಗರಿಕರಿಗಾಗಿ ಉದಾಹರಣೆಗಳು:</div>
+          <div data-role="citizen"><div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-emerald);">ನಾಗರಿಕರಿಗಾಗಿ ಉದಾಹರಣೆಗಳು:</div>
           <div class="prompt-box">
             <div class="prompt-quote">"ನನಗೆ ವೃದ್ಧಾಪ್ಯ ವೇತನ ಸಿಗುತ್ತದೆಯೇ? ನನ್ನ ಜನ್ಮ ದಿನಾಂಕ 12/04/1954 ಮತ್ತು ನಾನು ಸೋನಾರಿಯಲ್ಲಿ ವಾಸಿಸುತ್ತಿದ್ದೇನೆ."</div>
             <div class="prompt-meta">ವಯಸ್ಸು ಮತ್ತು ಬ್ಲಾಕ್ ಅರ್ಹತೆಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.</div>
@@ -1190,7 +1287,7 @@
         </div>
 
         <div>
-          <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-purple);">ಅಧಿಕಾರಿಗಳಿಗಾಗಿ ಉದಾಹರಣೆಗಳು:</div>
+          </div><div data-role="officer"><div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-purple);">ಅಧಿಕಾರಿಗಳಿಗಾಗಿ ಉದಾಹರಣೆಗಳು:</div>
           <div class="prompt-box officer">
             <div class="prompt-quote">"ಸೋನಾರಿ ಬ್ಲಾಕ್‌ನಲ್ಲಿ 15 ದಿನಗಳ ಕಾಲಮಿತಿ ಹತ್ತಿರವಿರುವ ಬಾಕಿ ಅರ್ಜಿಗಳನ್ನು ತೋರಿಸಿ."</div>
             <div class="prompt-meta">ಶಾಸನಬದ್ಧ ಗಡುವಿನ ಆಧಾರದಲ್ಲಿ ಬಾಕಿ ಅರ್ಜಿಗಳನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ.</div>
@@ -1245,6 +1342,27 @@
       } catch (e) {}
     }
 
+    
+    // Role Filter Function
+    function selectRole(role) {
+      document.body.classList.remove("role-all", "role-citizen", "role-officer");
+      document.body.classList.add("role-" + role);
+
+      document.querySelectorAll(".role-pill").forEach(btn => btn.classList.remove("active"));
+      const activeBtn = document.getElementById("role-pill-" + role);
+      if (activeBtn) activeBtn.classList.add("active");
+
+      try {
+        const url = new URL(window.location);
+        if (role === 'all') {
+          url.searchParams.delete('role');
+        } else {
+          url.searchParams.set('role', role);
+        }
+        window.history.replaceState({}, '', url);
+      } catch (e) {}
+    }
+
     // Platform Tab Selector
     function selectPlatform(platform) {
       document.querySelectorAll(".tab-trigger").forEach(btn => btn.classList.remove("active"));
@@ -1281,13 +1399,23 @@
       });
     }
 
-    // Initialize saved language or default to English
+    // Initialize saved language and role on load
     document.addEventListener("DOMContentLoaded", () => {
       try {
         const savedLang = localStorage.getItem("sewasetu_lang");
         if (savedLang && ["en", "hi", "kn"].includes(savedLang)) {
           switchLanguage(savedLang);
         }
+
+        const path = window.location.pathname.toLowerCase();
+        const urlParams = new URLSearchParams(window.location.search);
+        let initialRole = urlParams.get('role');
+        if (!initialRole) {
+          if (path.includes('citizen')) initialRole = 'citizen';
+          else if (path.includes('officer')) initialRole = 'officer';
+          else initialRole = 'all';
+        }
+        selectRole(initialRole);
       } catch (e) {}
     });
   </script>

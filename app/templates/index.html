@@ -9,6 +9,35 @@ senior citizens aged 60 years and above who are residents of Purvanchal.</p>
 {% else %}
 <p><b>The application window for this scheme has closed.</b></p>
 {% endif %}
+
+<div class="ai-advert" style="background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); border: 2px solid #0284c7; border-radius: 8px; padding: 18px 20px; margin: 20px 0; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-size: 34px;">🤖 ✨</span>
+      <div>
+        <div style="font-size: 16px; font-weight: bold; color: #0369a1; margin-bottom: 3px;">
+          Apply Instantly Using Your Favorite AI Assistant!
+        </div>
+        <div style="font-size: 13px; color: #334155; line-height: 1.4;">
+          You can now fill and submit this pension application in plain words using <strong>Claude, ChatGPT, or Gemini</strong> via our official Model Context Protocol (MCP).
+        </div>
+      </div>
+    </div>
+    <a href="http://localhost:8001/mcp-guide?role=citizen" id="citizen-ai-guide-link" target="_blank" style="text-decoration: none;">
+      <button class="btn" type="button" style="background: #0284c7; font-weight: bold; padding: 10px 18px; border-radius: 6px; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3); white-space: nowrap;">
+        🚀 Open Citizen AI Guide &rarr;
+      </button>
+    </a>
+  </div>
+</div>
+<script>
+  try {
+    var guideLink = document.getElementById('citizen-ai-guide-link');
+    if (guideLink) {
+      guideLink.href = '//' + window.location.hostname + ':8001/mcp-guide?role=citizen';
+    }
+  } catch(e) {}
+</script>
 <p>
   <a href="/apply"><button class="btn">Apply for Pension</button></a>
   &nbsp;

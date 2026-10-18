@@ -8,6 +8,35 @@
 <a href="/admin/applications?status=WITHDRAWN">Withdrawn</a> |
 <a href="/admin/tokens">Program tokens</a></p>
 
+<div class="officer-ai-advert" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border: 2px solid #7c3aed; border-radius: 8px; padding: 16px 18px; margin: 16px 0 20px 0; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.12);">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-size: 30px;">🛡️ ⚡</span>
+      <div>
+        <div style="font-size: 15px; font-weight: bold; color: #6d28d9; margin-bottom: 3px;">
+          Triage & Review Faster with Block Officer MCP
+        </div>
+        <div style="font-size: 13px; color: #475569; line-height: 1.4;">
+          Connect your Claude Desktop, Cursor, or ChatGPT to automatically prioritize overdue SLA applications, review dossiers, and stamp decisions with verified audit trails.
+        </div>
+      </div>
+    </div>
+    <a href="http://localhost:8001/mcp-guide?role=officer" id="officer-dash-ai-link" target="_blank" style="text-decoration: none;">
+      <button class="btn" type="button" style="background: #7c3aed; font-weight: bold; padding: 9px 16px; border-radius: 6px; box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3); white-space: nowrap;">
+        📖 Officer AI Guide &rarr;
+      </button>
+    </a>
+  </div>
+</div>
+<script>
+  try {
+    var oDashLink = document.getElementById('officer-dash-ai-link');
+    if (oDashLink) {
+      oDashLink.href = '//' + window.location.hostname + ':8001/mcp-guide?role=officer';
+    }
+  } catch(e) {}
+</script>
+
 <h3>Applications by Status</h3>
 <table class="tbl" style="max-width:400px">
 {% for s, c in by_status %}

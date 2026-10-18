@@ -116,6 +116,10 @@ async def get_dashboard():
 
 @router.get("/mcp-guide", response_class=HTMLResponse)
 @router.get("/guide", response_class=HTMLResponse)
+@router.get("/guide/citizen", response_class=HTMLResponse)
+@router.get("/mcp-guide/citizen", response_class=HTMLResponse)
+@router.get("/guide/officer", response_class=HTMLResponse)
+@router.get("/mcp-guide/officer", response_class=HTMLResponse)
 async def get_mcp_guide():
     """Render the multilingual user setup guide for Claude, ChatGPT, Gemini in English, Hindi, and Kannada."""
     html_content = render_guide_html()

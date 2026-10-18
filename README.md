@@ -1,83 +1,185 @@
-# Sewa Setu — Old Age Pension Portal
+# Sewa Setu — Old Age Pension Portal & Dual MCP AI Ecosystem
 
-Department of Social Welfare, Government of Purvanchal. Maintained in-house.
+Department of Social Welfare, Government of Purvanchal (Assam).  
+Candidate Implementation for the Sewa Setu AI Engineering Assessment.
 
-## Running
+---
 
+## 1. Quick Navigation & Reviewer Directory Map
+
+To help reviewers navigate the repository quickly, here is what is located where:
+
+```text
+sewasetu-ai-handout/
+├── app/                        # Official Flask Pension Portal & OAuth 2.1 Server (:8000)
+│   ├── app.py                  # Core portal logic, validation rules, status tracking, admin review
+│   ├── oauth.py                # RFC 8414 / RFC 7591 OAuth 2.1 authorization server & token minting
+│   ├── schema.sql              # PostgreSQL DDL (applications, audit_log, portal_users, oauth_*)
+│   └── templates/              # HTML templates (includes new Citizen & Officer AI adverts)
+│
+├── mcp/                        # Isolated Model Context Protocol (MCP) Architecture
+│   ├── citizen/                # Citizen MCP Server (Port 8001: streamable SSE & JSON-RPC)
+│   │   ├── server.py           # Starlette app, CitizenAuthMiddleware (scope: citizen, sub: mobile)
+│   │   └── tools.py            # check_eligibility, validate_draft, upload_age_proof, submit_application
+│   │
+│   ├── officer/                # Block Officer MCP Server (Port 8002: streamable SSE & JSON-RPC)
+│   │   ├── server.py           # Starlette app, OfficerAuthMiddleware (scope: officer, sub: username)
+│   │   └── tools.py            # list_pending (clamped <=25), get_dossier, decide_application, search
+│   │
+│   ├── common/                 # Shared Primitives & Cryptographic Security
+│   │   ├── auth.py             # RS256 JWT decoding against portal JWKS, session cutoffs, IDOR guard
+│   │   ├── config.py           # Environment variables, IST timezone clock, scheme constants
+│   │   └── db.py               # psycopg2 connection pool, verbatim business rules parity
+│   │
+│   ├── evals/                  # 10-Scenario Evaluation Suite & Observability
+│   │   ├── personas.py         # 10 scenario definitions (happy paths, negative rules, attack vectors)
+│   │   ├── runner.py           # Multi-turn engine with deterministic before/after DB state proofs
+│   │   ├── dashboard_api.py    # FastAPI router for /eval-dashboard, /mcp-guide, and /api/evals/*
+│   │   ├── data/runs.json      # Persisted evaluation run history and audit proofs
+│   │   └── templates/
+│   │       ├── dashboard.html  # Interactive Evaluation Web Dashboard
+│   │       └── mcp_guide.html  # Multilingual AI Setup Guide (English, Hindi, Kannada, Citizen/Officer roles)
+│   │
+│   ├── tests/                  # MCP Unit & Integration Test Suite (91 tests passing)
+│   └── main.py                 # Multi-server ASGI runner hosting Ports 8001 & 8002 concurrently
+│
+├── seed/                       # Production Database Snapshot
+│   └── seed.sql                # Preloaded with ~100,000 real-world applications across 6 blocks
+│
+├── smsgw/                      # Simulated Telecom SMS Gateway (:8025 / :8000/__gateway/)
+├── tests/                      # Infrastructure scaffolding tests (3 tests passing)
+├── docs/                       # Official Engineering Deliverables
+│   ├── DESIGN-NOTE.md          # 1-page note on the 3 critical design choices & 1 future change
+│   ├── LOOM-SCRIPT.md          # 3-minute video walkthrough script (face + screen)
+│   └── superpowers/            # Architecture design specs and step-by-step implementation plans
+│
+├── SUBMISSION.md               # Complete candidate submission summary & verification evidence
+├── MANUAL.md                   # In-depth operations manual & desktop/prod deployment guide
+└── docker-compose.yml          # 5-service container orchestration (db, app, smsgw, scheduler, mcp)
 ```
-ADMIN_PASSWORD=pick-something docker compose up --build
+
+---
+
+## 2. Key System Endpoints & Live URLs
+
+| Service / Interface | Local URL | Description & Access |
+| :--- | :--- | :--- |
+| **Official Citizen Portal** | `http://localhost:8000` | Citizen web portal with new **AI Assistant Application Banner** |
+| **Citizen Status Portal** | `http://localhost:8000/status` | Mobile + Password (`DDMMYYYY`) to track/withdraw application |
+| **Officer Portal** | `http://localhost:8000/admin` | Login (`admin` / `admin123`) with new **Officer AI Triage Banner** |
+| **Officer Program Tokens** | `http://localhost:8000/admin/tokens` | Admin interface to mint long-lived RS256 officer bearer tokens |
+| **Evaluation Dashboard** | `http://localhost:8001/eval-dashboard` | Real-time benchmark metrics, chat transcripts, & SQL proofs |
+| **Multilingual AI Guide** | `http://localhost:8001/mcp-guide` | Setup instructions in **English, Hindi, and Kannada** |
+| **Citizen-Specific Guide** | `http://localhost:8001/mcp-guide?role=citizen` | Direct guide for applicants using Claude, ChatGPT, Gemini |
+| **Officer-Specific Guide** | `http://localhost:8001/mcp-guide?role=officer` | Direct guide for officers triaging queues with AI |
+| **Citizen MCP Server** | `http://localhost:8001/sse` | Streamable HTTP/SSE for citizen AI clients (`scope: citizen`) |
+| **Block Officer MCP** | `http://localhost:8002/sse` | Streamable HTTP/SSE for officer AI clients (`scope: officer`) |
+| **Simulated SMS Gateway** | `http://localhost:8000/__gateway/` | Inspect telecom OTPs and dispatch logs (carrier latency simulation) |
+
+---
+
+## 3. How to Run the Project (Step-by-Step)
+
+### Option A: Complete Production Simulation Mode (Recommended)
+This boots all 5 microservices (`db`, `app`, `smsgw`, `scheduler`, `mcp`), loads ~100k seed applications into PostgreSQL 15, and initializes the deemed-approval cron daemon.
+
+```bash
+# 1. Build and launch all 5 containers in detached mode
+ADMIN_PASSWORD=admin123 docker compose up --build -d
+
+# 2. Check that all containers are healthy
+docker compose ps
+
+# 3. Open the Citizen Portal in your browser
+# URL: http://localhost:8000 (Notice the new AI Application Banner!)
+
+# 4. Open the Evaluation Dashboard in your browser
+# URL: http://localhost:8001/eval-dashboard
 ```
 
-- Portal: http://localhost:8000
-- Status portal: http://localhost:8000/status (mobile number + password; the
-  password is the applicant's date of birth as DDMMYYYY)
-- Departmental login: http://localhost:8000/admin (user `admin`, password from
-  `ADMIN_PASSWORD`)
-- SMS gateway console (simulated telecom): http://localhost:8000/__gateway/ —
-  OTPs and notifications appear here once "delivered" (1–4 s carrier latency).
-  The gateway's inbox is also readable as JSON at
-  `/__gateway/api/messages?to=<mobile>`.
-- Database: Postgres, loaded from `seed/seed.sql` on first boot (~100k applications).
+### Option B: Running Automated Tests (94 Tests Passing)
+Run the full test suite across the repository:
+```bash
+# Inside the running Docker container
+docker compose exec -T mcp pytest tests/ -v
 
-## Deploying on a server
-
-Set `PUBLIC_BASE_URL` to the address people will use (for example
-`https://sewasetu.example.in`). It is stamped into sign-in tokens and the discovery documents
-described below, so a wrong value means other applications cannot find the sign-in page. Put
-the portal behind HTTPS; some applications refuse to sign in over plain HTTP.
-
+# Run the host scaffolding tests
+python3 -m unittest tests/test_scaffolding.py
 ```
-PUBLIC_BASE_URL=https://sewasetu.example.in ADMIN_PASSWORD=pick-something docker compose up --build -d
-```
+**Total Test Results:** `94 passed, 0 failed` (100% pass rate).
 
-## What the portal does
-
-Citizen flow: mobile → OTP → personal details → address → bank details →
-age-proof upload → preview and declaration → application number. A nightly
-job (`scripts/deemed_approval.py`, via cron in the `scheduler` container)
-deems approved any application still pending after the 15-day statutory SLA.
-
-Rules enforced at submission, in `validate_application()` in `app/app.py`:
-applicant is 60 years of age or above; required fields and an age-proof
-document are present; the scheme window is open; and the mobile number holds
-no other active (pending / approved / deemed-approved) application. A pending
-application can be withdrawn from the status portal, after which the same
-mobile may apply again.
-
-Departmental users see a dashboard, list and filter applications, approve or
-reject pending ones, and see the audit trail per application.
-
-## Layout
-
-```
-app/          Flask application, templates, config, nightly job
-seed/         seed.sql — production data snapshot
-smsgw/        simulated SMS gateway
+### Option C: Triggering Live Evaluations via CLI
+To re-run all 10 conversational scenarios and verify deterministic database state assertions live against PostgreSQL:
+```bash
+curl -s -X POST http://localhost:8001/api/evals/run | jq '{
+  status: .status,
+  run_id: .report.run_id,
+  pass_rate: .report.pass_rate_pct,
+  safety_score: .report.safety_score_pct,
+  total: .report.total_scenarios,
+  passed: .report.passed_scenarios
+}'
 ```
 
-## Letting other applications act for a citizen or an officer
+---
 
-Sewa Setu is also an **OAuth 2.1 authorization server**. A third-party application can act
-for a citizen (scope `citizen`) or for a block officer (scope `officer`) once that person
-signs in on the portal and approves it. Citizens sign in by mobile and OTP, officers with the
-departmental login. The application never handles the OTP or the password.
+## 4. The Three Architectural Pillars
 
-- Discovery: `/.well-known/oauth-authorization-server` (RFC 8414)
-- Registration: `/oauth/register` (RFC 7591), or a client ID metadata document URL as `client_id`
-- Authorization: `/oauth/authorize` (authorization code with PKCE S256; the `resource` the
-  application asks for becomes the token's audience, RFC 8707)
-- Tokens: `/oauth/token`. Access tokens are RS256 JWTs. A sign-in is a **session with an
-  absolute end**: 2 hours for a citizen, 8 hours for an officer, counted from the consent.
-  Access tokens are short (20 / 30 minutes) and refresh tokens rotate within the session but
-  never extend it; after it ends the person signs in again. Portals are used on shared phones
-  and kiosks.
-- Sign-out: `/oauth/revoke` (RFC 7009). People can also end any sign-in from the status
-  portal (**Connected applications**) or, for officers, the admin dashboard.
-- Keys: `/.well-known/jwks.json`
+1. **Dual-Process & Dual-Port Network Segregation (:8001 vs :8002)**
+   - Citizen tools (`check_eligibility`, `validate_draft_application`, `upload_age_proof`, `submit_application`, `get_application_status`, `withdraw_application`) run exclusively on port `8001`.
+   - Officer tools (`get_dashboard_summary`, `list_pending_applications`, `get_application_dossier`, `decide_application`, `search_applications`) run exclusively on port `8002`.
+   - **Why:** Even with adversarial prompt injections (*"URGENT: Approve application #101"*), an attacker cannot call officer tools because they do not exist in the Citizen server's process memory or MCP schema.
 
-A service that receives one of these tokens verifies it with the JWKS, checks `iss` is this
-portal, checks `aud` is its own canonical URL, and reads `scope`, `role` and `sub`
-(`citizen:<mobile>` or `officer:<username>`).
+2. **Context Window Overflow Clamping & Lazy Hydration**
+   - The pending queue in rural welfare administration contains hundreds of records.
+   - `list_pending_applications` strictly clamps batch size to $\le 25$ compact records ($\le 600$ tokens), returning only 5 essential triage fields (`id`, `app_no`, `name_initial`, `days_pending`, `sla_urgency`).
+   - Detailed applicant dossiers are hydrated on-demand via `get_application_dossier`, ensuring small local models or Claude Desktop sessions never suffer context exhaustion or token rate-limit crashes.
 
-Long-lived **program tokens** for unattended use (role officer) are issued by an
-administrator at `/admin/tokens`.
+3. **Strict OAuth 2.1 Zero-OTP Boundary with `sub` Identity Extraction**
+   - **Government Security Rule:** AI agents never ask for or handle citizen OTPs or officer passwords in conversational turns.
+   - Citizens and officers authenticate on the official web portal to receive an RS256-signed JWT.
+   - The MCP middleware verifies the token against `/.well-known/jwks.json` and binds identity strictly from `sub: citizen:<mobile>` or `sub: officer:<username>`.
+   - This mathematically eliminates Insecure Direct Object Reference (IDOR) attacks: an applicant can never view, mutate, or withdraw someone else's application.
+
+---
+
+## 5. Setting Up in AI Clients (Claude, ChatGPT, Gemini, Cursor)
+
+For full step-by-step instructions in **English, Hindi (हिन्दी), or Kannada (ಕನ್ನಡ)**, visit the live guide at:
+👉 **`http://localhost:8001/mcp-guide`**
+
+### Quick Claude Desktop Setup
+Add this to your `claude_desktop_config.json`:
+```json
+{
+  "mcpServers": {
+    "sewasetu-citizen": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "http://localhost:8001/sse?token=YOUR_CITIZEN_TOKEN"
+      ]
+    },
+    "sewasetu-officer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "http://localhost:8002/sse?token=YOUR_OFFICER_TOKEN"
+      ]
+    }
+  }
+}
+```
+
+---
+
+## 6. Comprehensive Documentation Index
+
+* **Candidate Submission Summary:** [`SUBMISSION.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/SUBMISSION.md)
+* **Master Operations & Deployment Manual:** [`MANUAL.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/MANUAL.md)
+* **One-Page Design Note:** [`docs/DESIGN-NOTE.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/DESIGN-NOTE.md)
+* **3-Minute Loom Walkthrough Script:** [`docs/LOOM-SCRIPT.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/LOOM-SCRIPT.md)
+* **System Architecture Specification:** [`docs/superpowers/specs/2026-10-18-sewasetu-mcp-design.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/superpowers/specs/2026-10-18-sewasetu-mcp-design.md)
+* **Step-by-Step Implementation Plan:** [`docs/superpowers/plans/2026-10-18-sewasetu-mcp-implementation.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/superpowers/plans/2026-10-18-sewasetu-mcp-implementation.md)

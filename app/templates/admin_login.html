@@ -1,6 +1,36 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Departmental Login</h2>
+
+<div class="officer-ai-advert" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border: 2px solid #7c3aed; border-radius: 8px; padding: 16px 18px; margin: 16px 0 24px 0; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.12);">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-size: 30px;">🛡️ ⚡</span>
+      <div>
+        <div style="font-size: 15px; font-weight: bold; color: #6d28d9; margin-bottom: 3px;">
+          Block Officer AI Assistant (Claude, Cursor, ChatGPT)
+        </div>
+        <div style="font-size: 13px; color: #475569; line-height: 1.4;">
+          Triage pending applications, monitor 15-day statutory SLA queues, review applicant dossiers, and record judicial decisions directly with your AI assistant using the Officer MCP.
+        </div>
+      </div>
+    </div>
+    <a href="http://localhost:8001/mcp-guide?role=officer" id="officer-ai-guide-link" target="_blank" style="text-decoration: none;">
+      <button class="btn" type="button" style="background: #7c3aed; font-weight: bold; padding: 9px 16px; border-radius: 6px; box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3); white-space: nowrap;">
+        📖 Officer AI Guide &rarr;
+      </button>
+    </a>
+  </div>
+</div>
+<script>
+  try {
+    var oGuideLink = document.getElementById('officer-ai-guide-link');
+    if (oGuideLink) {
+      oGuideLink.href = '//' + window.location.hostname + ':8001/mcp-guide?role=officer';
+    }
+  } catch(e) {}
+</script>
+
 <form method="post">
   <label>Username</label>
   <input type="text" name="username">
