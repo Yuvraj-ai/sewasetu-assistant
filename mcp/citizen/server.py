@@ -79,6 +79,7 @@ class CitizenAuthMiddleware(BaseHTTPMiddleware):
             or request.url.path.startswith("/api/evals")
             or request.url.path.startswith("/mcp-guide")
             or request.url.path.startswith("/guide")
+            or request.url.path.startswith("/officer")
         ):
             return await call_next(request)
 
@@ -205,6 +206,13 @@ def create_citizen_app(include_dashboard: bool = True) -> Starlette:
 
     # Add health route
     sse_app.add_route("/health", health_check, methods=["GET"])
+
+    # Mount Block Officer MCP sub-application for single-domain cloud deployments (e.g. Render)
+    try:
+        from officer.server import app as officer_app
+    except (ImportError, ModuleNotFoundError):
+        from mcp.officer.server import app as officer_app
+    sse_app.mount("/officer", officer_app)
 
     # Mount evaluation dashboard web interface and API
     if include_dashboard:

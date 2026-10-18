@@ -3,7 +3,7 @@
 **Evaluation Target:** Dual-Isolated Model Context Protocol (MCP) Architecture  
 **Repository:** `sewasetu-assistant` (Invited reviewer: `harshnisar`)  
 **Deployment Date:** October 2026  
-**Test Suite Status:** 94 passed across mcp/tests/ and tests/ (91 in mcp/tests + 3 in tests; 100% Pass Rate)  
+**Test Suite Status:** 95 passed across mcp/tests/ and tests/ (92 in mcp/tests + 3 in tests; 100% Pass Rate)  
 **Live Eval Suite Status:** 10/10 Scenarios Verified with Deterministic Database Proofs  
 
 ---
@@ -19,6 +19,7 @@
 | **Live Evaluation Dashboard (Render)** | `https://sewasetu-mcp-81hv.onrender.com/eval-dashboard` | Real-time benchmark & transcript proofs |
 | **Live Evaluation API (Render)** | `https://sewasetu-mcp-81hv.onrender.com/api/evals/results` | JSON payload (100% pass rate) |
 | **Live Citizen MCP Stream (Render)** | `https://sewasetu-mcp-81hv.onrender.com/sse` | Protected Streamable SSE (`scope: citizen`) |
+| **Live Block Officer MCP Stream (Render)** | `https://sewasetu-mcp-81hv.onrender.com/officer/sse` | Protected Streamable SSE (`scope: officer`) |
 | **Live Simulated SMS Gateway (Render)** | `https://sewasetu-portal-rlsy.onrender.com/__gateway/` | Live cloud telecom gateway console |
 | **Official Citizen Portal (Local)** | `http://localhost:8000` | Public / Citizen sign-in via OTP |
 | **Citizen Status Portal (Local)** | `http://localhost:8000/status` | Mobile Number + DOB (`DDMMYYYY`) |
@@ -43,7 +44,8 @@
   - **Required Scope:** `citizen`
   - **Bearer Token Subject:** `citizen:<mobile>`
   - **Exposed Tools:** `check_eligibility`, `validate_draft_application`, `upload_age_proof`, `submit_application`, `get_application_status`, `withdraw_application`.
-* **Block Officer MCP Server (Local):** `http://localhost:8002/sse`
+* **Block Officer MCP Server (Production):** `https://sewasetu-mcp-81hv.onrender.com/officer/sse`
+* **Block Officer MCP Server (Local):** `http://localhost:8002/sse` *(and `http://localhost:8001/officer/sse`)*
   - **Required Scope:** `officer`
   - **Bearer Token Subject:** `officer:<username>`
   - **Exposed Tools:** `get_dashboard_summary`, `list_pending_applications`, `get_application_dossier`, `decide_application`, `search_applications`.

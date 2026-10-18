@@ -79,7 +79,7 @@ class OfficerAuthMiddleware(BaseHTTPMiddleware):
 
     async def dispatch(self, request: Request, call_next):
         # Allow unrestricted access to health and documentation endpoints
-        if request.url.path in self.PUBLIC_PATHS:
+        if request.url.path in self.PUBLIC_PATHS or request.url.path.endswith("/health"):
             return await call_next(request)
 
         # Extract token from Authorization header or URL query parameter

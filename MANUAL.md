@@ -78,7 +78,7 @@ flowchart TD
 | **Eval Dashboard** | `https://sewasetu-mcp-81hv.onrender.com/eval-dashboard` | `8001` | HTTP (`/eval-dashboard`) | Interactive 10-scenario evaluation UI | None (Public operator observability) |
 | **Eval Results API** | `https://sewasetu-mcp-81hv.onrender.com/api/evals/results` | `8001` | HTTP (`/api/evals/*`) | Evaluation execution & history JSON | None |
 | **Multilingual Setup Guide** | `https://sewasetu-mcp-81hv.onrender.com/mcp-guide` | `8001` | HTTP (`/mcp-guide`) | User setup guide (EN, HI, KN) for AI clients | None (Public access) |
-| **Block Officer MCP** | *(Configured on port 8002)* | `8002` | Streamable HTTP (`/sse`) | MCP tools for queue triage & decisions | Bearer Token (`scope: officer`) |
+| **Block Officer MCP** | `https://sewasetu-mcp-81hv.onrender.com/officer/sse` | `8002` | Streamable HTTP (`/sse`) | MCP tools for queue triage & decisions | Bearer Token (`scope: officer`) |
 | **PostgreSQL Database** | *(Render Cloud Postgres)* | `5432` | TCP (Postgres Wire) | Production database (~100k seed records) | User: `sewasetu` |
 
 ### 1.2 Access Credentials & Secrets
@@ -292,8 +292,8 @@ python main.py
 ## 5. Part III: Connecting Desktop AI Clients (Claude Desktop, Cursor, MCP Inspector)
 
 Both MCP servers expose streamable Server-Sent Events (SSE) interfaces following the Model Context Protocol specification:
-* **Citizen MCP Server:** `http://localhost:8001/sse`
-* **Block Officer MCP Server:** `http://localhost:8002/sse`
+* **Citizen MCP Server:** `https://sewasetu-mcp-81hv.onrender.com/sse` *(Local: `http://localhost:8001/sse`)*
+* **Block Officer MCP Server:** `https://sewasetu-mcp-81hv.onrender.com/officer/sse` *(Local: `http://localhost:8002/sse` or `http://localhost:8001/officer/sse`)*
 
 ### 5.1 The Zero-OTP Authentication Boundary
 > [!IMPORTANT]
@@ -328,6 +328,14 @@ Add the Sewa Setu MCP servers to your Claude Desktop configuration file:
         "-y",
         "mcp-remote-client",
         "https://sewasetu-mcp-81hv.onrender.com/sse?token=YOUR_CITIZEN_JWT_TOKEN"
+      ]
+    },
+    "sewasetu-officer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "https://sewasetu-mcp-81hv.onrender.com/officer/sse?token=YOUR_OFFICER_JWT_TOKEN"
       ]
     }
   }

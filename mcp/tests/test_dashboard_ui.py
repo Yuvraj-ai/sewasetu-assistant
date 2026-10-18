@@ -289,3 +289,15 @@ def test_mcp_guide_unauthenticated_on_citizen_server(citizen_server_client):
     assert "English" in response.text
     assert "हिन्दी" in response.text
     assert "ಕನ್ನಡ" in response.text
+
+
+def test_mounted_officer_endpoints_on_citizen_app(citizen_server_client):
+    """Verify /officer sub-application mounted for single-domain cloud PaaS deployment."""
+    # /officer/health is public
+    r_health = citizen_server_client.get("/officer/health")
+    assert r_health.status_code == 200
+    assert r_health.json()["service"] == "officer-mcp"
+
+    # /officer/sse requires officer bearer token
+    r_sse = citizen_server_client.get("/officer/sse")
+    assert r_sse.status_code == 401

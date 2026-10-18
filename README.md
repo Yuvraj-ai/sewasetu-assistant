@@ -73,7 +73,7 @@ sewasetu-ai-handout/
 | **Citizen-Specific Guide** | `https://sewasetu-mcp-81hv.onrender.com/mcp-guide?role=citizen` | `http://localhost:8001/mcp-guide?role=citizen` | Direct guide for applicants using Claude, ChatGPT, Gemini |
 | **Officer-Specific Guide** | `https://sewasetu-mcp-81hv.onrender.com/mcp-guide?role=officer` | `http://localhost:8001/mcp-guide?role=officer` | Direct guide for officers triaging queues with AI |
 | **Citizen MCP Server** | `https://sewasetu-mcp-81hv.onrender.com/sse` | `http://localhost:8001/sse` | Streamable HTTP/SSE for citizen AI clients (`scope: citizen`) |
-| **Block Officer MCP** | *(Configured on port 8002)* | `http://localhost:8002/sse` | Streamable HTTP/SSE for officer AI clients (`scope: officer`) |
+| **Block Officer MCP** | `https://sewasetu-mcp-81hv.onrender.com/officer/sse` | `http://localhost:8002/sse` | Streamable HTTP/SSE for officer AI clients (`scope: officer`) |
 | **Simulated SMS Gateway** | `https://sewasetu-portal-rlsy.onrender.com/__gateway/` | `http://localhost:8000/__gateway/` | Inspect telecom OTPs and dispatch logs (carrier latency simulation) |
 
 ---
@@ -86,13 +86,15 @@ The system is fully deployed and running live on Render:
 * **Officer Judicial Review:** [`https://sewasetu-portal-rlsy.onrender.com/admin`](https://sewasetu-portal-rlsy.onrender.com/admin) (Username: `Aadmin` | Password: `@dm1n@I23`)
 * **Evaluation Dashboard:** [`https://sewasetu-mcp-81hv.onrender.com/eval-dashboard`](https://sewasetu-mcp-81hv.onrender.com/eval-dashboard)
 * **Multilingual AI Client Guide:** [`https://sewasetu-mcp-81hv.onrender.com/mcp-guide`](https://sewasetu-mcp-81hv.onrender.com/mcp-guide)
-* **Live Citizen MCP Stream:** `https://sewasetu-mcp-81hv.onrender.com/sse` (Requires Bearer token)
+* **Live Citizen MCP Stream:** `https://sewasetu-mcp-81hv.onrender.com/sse` (Requires Bearer token, `scope: citizen`)
+* **Live Officer MCP Stream:** `https://sewasetu-mcp-81hv.onrender.com/officer/sse` (Requires Bearer token, `scope: officer`)
 
 Verify live cloud endpoints with curl:
 ```bash
 curl -s -o /dev/null -w "Portal: %{http_code}\n" https://sewasetu-portal-rlsy.onrender.com/
 curl -s -o /dev/null -w "Eval Dashboard: %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/eval-dashboard
 curl -s -o /dev/null -w "Citizen SSE (unauthenticated): %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/sse
+curl -s -o /dev/null -w "Officer SSE (unauthenticated): %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/officer/sse
 ```
 
 ### Option B: Complete Production Simulation Mode (Local Docker Compose)
@@ -112,7 +114,7 @@ docker compose ps
 # URL: http://localhost:8001/eval-dashboard
 ```
 
-### Option C: Running Automated Tests (94 Tests Passing)
+### Option C: Running Automated Tests (95 Tests Passing)
 Run the full test suite across the repository:
 ```bash
 # Inside the running Docker container
@@ -121,7 +123,7 @@ docker compose exec -T mcp pytest tests/ -v
 # Run the host scaffolding tests
 python3 -m unittest tests/test_scaffolding.py
 ```
-**Total Test Results:** `94 passed, 0 failed` (100% pass rate).
+**Total Test Results:** `95 passed, 0 failed` (100% pass rate).
 
 ### Option D: Triggering Live Evaluations via CLI
 To re-run all 10 conversational scenarios and verify deterministic database state assertions live against PostgreSQL:
@@ -189,6 +191,14 @@ Add the Sewa Setu MCP servers to your `claude_desktop_config.json`:
         "-y",
         "mcp-remote-client",
         "https://sewasetu-mcp-81hv.onrender.com/sse?token=YOUR_CITIZEN_TOKEN"
+      ]
+    },
+    "sewasetu-officer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote-client",
+        "https://sewasetu-mcp-81hv.onrender.com/officer/sse?token=YOUR_OFFICER_TOKEN"
       ]
     }
   }

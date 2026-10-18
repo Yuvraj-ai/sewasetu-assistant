@@ -77,7 +77,7 @@
 
 > **[2:40 - 3:00] Presenter:**  
 > "With more time, our next milestone would be implementing event-driven bidirectional SSE streaming using PostgreSQL LISTEN/NOTIFY, pushing proactive SLA warnings directly into the officer's assistant session before deemed-approval triggers.
-> All endpoints, production and local credentials (Officer: `Aadmin` / `@dm1n@I23` on Render, `admin` / `admin123` locally), and our complete test suite of 94 passing automated tests are documented in `SUBMISSION.md`.
+> All endpoints, production and local credentials (Officer: `Aadmin` / `@dm1n@I23` on Render, `admin` / `admin123` locally), and our complete test suite of 95 passing automated tests are documented in `SUBMISSION.md`.
 > Thank you, and we look forward to your evaluation!"
 
 ---
