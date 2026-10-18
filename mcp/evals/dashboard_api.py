@@ -92,7 +92,7 @@ def render_dashboard_html() -> str:
     # Prevent closing script tag injection
     safe_initial_json = initial_json.replace("</script>", "<\\/script>")
 
-    return template_content.replace("__INITIAL_DATA__", safe_initial_json)
+    return template_content.replace("__INITIAL_DATA__", safe_initial_json, 1)
 
 
 @router.get("/eval-dashboard", response_class=HTMLResponse)

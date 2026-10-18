@@ -1278,7 +1278,7 @@ __INITIAL_DATA__
       const initialScript = document.getElementById("initial-data");
       if (initialScript && initialScript.textContent) {
         const raw = initialScript.textContent.trim();
-        if (raw && !raw.includes("__INITIAL_DATA__")) {
+        if (raw && raw.startsWith("{")) {
           try {
             const parsed = JSON.parse(raw);
             currentData = parsed.latest || parsed;
