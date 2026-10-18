@@ -134,3 +134,29 @@ All 10 scenarios are benchmarked with turn-by-turn transcripts, tool call latenc
 * **Interactive Evaluation Dashboard:** Accessible at `http://localhost:8001/eval-dashboard` with live AJAX re-runs and before/after database proofs.
 * **System Architecture Specification:** [`docs/superpowers/specs/2026-10-18-sewasetu-mcp-design.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/superpowers/specs/2026-10-18-sewasetu-mcp-design.md)
 * **Step-by-Step Implementation Plan:** [`docs/superpowers/plans/2026-10-18-sewasetu-mcp-implementation.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/docs/superpowers/plans/2026-10-18-sewasetu-mcp-implementation.md)
+* **Complete Operational & Deployment Manual:** [`MANUAL.md`](file:///home/imyuvi/Downloads/sewasetu-ai-handout/MANUAL.md)
+
+---
+
+## 6. Advanced Document Verification & AI Forensics Roadmap
+
+While the current production implementation rigorously enforces MIME type whitelisting (`pdf`, `jpg`, `jpeg`, `png`), file size caps ($\le 5\text{MB}$), and transactional disk-to-database atomicity, several high-value verification and security enhancements could be implemented in future iterations to further safeguard public welfare funds:
+
+### 6.1 Automated Document Ingestion, OCR & Textual Context Parsing
+* **Current Behavior:** The Citizen MCP validates file extensions and sizes, writing the file binary to `/var/sewasetu/uploads/`. The Officer MCP surfaces the file system path (`doc_path`) and file metadata inside the application dossier.
+* **Proposed Enhancement:** Implement an asynchronous document parsing and OCR pipeline (via Tesseract, PaddleOCR, or multimodal LLM vision parsing) during upload:
+  - **Entity Extraction:** Extract applicant name, guardian/husband name, address lines, and declared Date of Birth from Voter IDs, birth certificates, or identity cards.
+  - **Textual Context for Officer AI:** Store the parsed textual extract in a `doc_text_extract` column and embed it directly into the `get_application_dossier` response.
+  - **Automated Discrepancy Cross-Checking:** Enable the Officer AI Assistant to automatically cross-verify form data against the document before an officer records a judicial decision (e.g., *"Warning: Applicant declared DOB 12/04/1954 (Age: 72), but the scanned Voter ID text indicates year of birth 1974 (Age: 52)"*).
+
+### 6.2 AI Forensics & Synthetic Document Detection (SynthID & C2PA)
+* **Threat Model:** Adversaries or predatory intermediaries using generative AI tools (diffusion models, image inpainting, synthetic document generators) to fabricate fake age-proof certificates or doctor the birth year printed on genuine documents.
+* **Proposed Defense:** Integrate cryptographic provenance and synthetic artifact detection layers:
+  - **SynthID & Watermark Verification:** Scan incoming image uploads for digital watermarks (such as Google SynthID or C2PA Content Credentials) indicating generative AI origins or digital manipulations.
+  - **GAN / Diffusion Artifact Analysis:** Deploy lightweight edge classifiers to detect pixel resampling, noise distribution anomalies, font inconsistency, and compression boundary mismatches typical of forged birth years.
+  - **Judicial Risk Scoring:** Present an automated `document_authenticity_score` (e.g., `Confidence: 98% Genuine` vs. `High Risk: Synthetic manipulation detected`) to assist Block Development Officers during statutory judicial reviews.
+
+### 6.3 Anti-Fraud Perceptual Hash (pHash) Cross-Matching
+* **Cross-Block Replay Attacks:** To prevent syndicates from reusing a single elderly citizen's identity document across multiple mobile numbers, blocks, or schemes, calculate and store a perceptual hash (`pHash`) and cryptographic hash (`SHA-256`) in an indexed `document_fingerprints` table.
+* **Instant Duplicate Block:** The ingestion gatekeeper immediately halts any upload whose perceptual hash matches an existing active or rejected dossier, preventing cross-registration fraud across Assam.
+
