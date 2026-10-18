@@ -26,7 +26,11 @@
   try {
     var oGuideLink = document.getElementById('officer-ai-guide-link');
     if (oGuideLink) {
-      oGuideLink.href = '//' + window.location.hostname + ':8001/mcp-guide?role=officer';
+      if (window.location.hostname.includes('onrender.com')) {
+        oGuideLink.href = 'https://sewasetu-mcp-81hv.onrender.com/mcp-guide?role=officer';
+      } else {
+        oGuideLink.href = '//' + window.location.hostname + ':8001/mcp-guide?role=officer';
+      }
     }
   } catch(e) {}
 </script>

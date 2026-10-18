@@ -32,7 +32,11 @@
   try {
     var oDashLink = document.getElementById('officer-dash-ai-link');
     if (oDashLink) {
-      oDashLink.href = '//' + window.location.hostname + ':8001/mcp-guide?role=officer';
+      if (window.location.hostname.includes('onrender.com')) {
+        oDashLink.href = 'https://sewasetu-mcp-81hv.onrender.com/mcp-guide?role=officer';
+      } else {
+        oDashLink.href = '//' + window.location.hostname + ':8001/mcp-guide?role=officer';
+      }
     }
   } catch(e) {}
 </script>

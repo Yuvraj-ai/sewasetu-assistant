@@ -68,18 +68,18 @@ flowchart TD
 
 ### 1.1 Port & Protocol Mapping
 
-| Service Name | Host Port | Protocol / Transport | Purpose | Authentication |
-| :--- | :--- | :--- | :--- | :--- |
-| **Official Portal** | `8000` | HTTP / HTML | Citizen application portal & admin UI | OTP (Citizen) / Basic Auth (Officer) |
-| **Citizen Status** | `8000` | HTTP (`/status`) | Status tracking & withdrawal | Mobile + Password (`DDMMYYYY`) |
-| **Officer Portal** | `8000` | HTTP (`/admin`) | Officer judicial review portal | User `admin` / Password `ADMIN_PASSWORD` |
-| **SMS Gateway Debugger** | `8000` | HTTP (`/__gateway/`) | Telecom SMS inbox inspection | None (internal proxied debugger) |
-| **Citizen MCP Server** | `8001` | Streamable HTTP (`/sse`) | MCP tools for citizen self-service | Bearer Token (`scope: citizen`) |
-| **Eval Dashboard** | `8001` | HTTP (`/eval-dashboard`) | Interactive 10-scenario evaluation UI | None (Public operator observability) |
-| **Eval Results API** | `8001` | HTTP (`/api/evals/*`) | Evaluation execution & history JSON | None |
-| **Multilingual Setup Guide** | `8001` | HTTP (`/mcp-guide`) | User setup guide (EN, HI, KN) for AI clients | None (Public access) |
-| **Block Officer MCP** | `8002` | Streamable HTTP (`/sse`) | MCP tools for queue triage & decisions | Bearer Token (`scope: officer`) |
-| **PostgreSQL Database** | `5432` | TCP (Postgres Wire) | Production database (~100k seed records) | User: `sewasetu` / Pass: `sewasetu123` |
+| Service Name | Production URL (Render) | Host Port | Protocol / Transport | Purpose | Authentication |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Official Portal** | `https://sewasetu-portal-rlsy.onrender.com/` | `8000` | HTTP / HTML | Citizen application portal & admin UI | OTP (Citizen) / Basic Auth (Officer) |
+| **Citizen Status** | `https://sewasetu-portal-rlsy.onrender.com/status` | `8000` | HTTP (`/status`) | Status tracking & withdrawal | Mobile + Password (`DDMMYYYY`) |
+| **Officer Portal** | `https://sewasetu-portal-rlsy.onrender.com/admin` | `8000` | HTTP (`/admin`) | Officer judicial review portal | User `Aadmin` / Password `@dm1n@I23` |
+| **SMS Gateway Debugger** | `https://sewasetu-portal-rlsy.onrender.com/__gateway/` | `8000` | HTTP (`/__gateway/`) | Telecom SMS inbox inspection | None (internal proxied debugger) |
+| **Citizen MCP Server** | `https://sewasetu-mcp-81hv.onrender.com/sse` | `8001` | Streamable HTTP (`/sse`) | MCP tools for citizen self-service | Bearer Token (`scope: citizen`) |
+| **Eval Dashboard** | `https://sewasetu-mcp-81hv.onrender.com/eval-dashboard` | `8001` | HTTP (`/eval-dashboard`) | Interactive 10-scenario evaluation UI | None (Public operator observability) |
+| **Eval Results API** | `https://sewasetu-mcp-81hv.onrender.com/api/evals/results` | `8001` | HTTP (`/api/evals/*`) | Evaluation execution & history JSON | None |
+| **Multilingual Setup Guide** | `https://sewasetu-mcp-81hv.onrender.com/mcp-guide` | `8001` | HTTP (`/mcp-guide`) | User setup guide (EN, HI, KN) for AI clients | None (Public access) |
+| **Block Officer MCP** | *(Configured on port 8002)* | `8002` | Streamable HTTP (`/sse`) | MCP tools for queue triage & decisions | Bearer Token (`scope: officer`) |
+| **PostgreSQL Database** | *(Render Cloud Postgres)* | `5432` | TCP (Postgres Wire) | Production database (~100k seed records) | User: `sewasetu` |
 
 ### 1.2 Access Credentials & Secrets
 

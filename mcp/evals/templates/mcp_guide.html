@@ -605,7 +605,7 @@
           <button class="lang-btn" onclick="switchLanguage('kn')" id="btn-kn">ಕನ್ನಡ</button>
         </div>
 
-        <a href="http://localhost:8000" class="nav-btn" target="_blank">🌐 Official Portal</a>
+        <a href="http://localhost:8000" id="portal-nav-link" class="nav-btn" target="_blank">🌐 Official Portal</a>
       </div>
     </div>
   </header>
@@ -1732,6 +1732,12 @@
         const savedPlatform = localStorage.getItem("sewasetu_platform") || "claude";
         if (["claude", "chatgpt", "gemini", "cursor"].includes(savedPlatform)) {
           selectPlatform(savedPlatform);
+        }
+
+        // 4. Portal Link Init (Render detection)
+        if (window.location.hostname.includes('onrender.com')) {
+          const pLink = document.getElementById('portal-nav-link');
+          if (pLink) pLink.href = 'https://sewasetu-portal-rlsy.onrender.com';
         }
       } catch (e) {}
     });

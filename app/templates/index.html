@@ -34,7 +34,11 @@ senior citizens aged 60 years and above who are residents of Purvanchal.</p>
   try {
     var guideLink = document.getElementById('citizen-ai-guide-link');
     if (guideLink) {
-      guideLink.href = '//' + window.location.hostname + ':8001/mcp-guide?role=citizen';
+      if (window.location.hostname.includes('onrender.com')) {
+        guideLink.href = 'https://sewasetu-mcp-81hv.onrender.com/mcp-guide?role=citizen';
+      } else {
+        guideLink.href = '//' + window.location.hostname + ':8001/mcp-guide?role=citizen';
+      }
     }
   } catch(e) {}
 </script>

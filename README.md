@@ -68,12 +68,12 @@ sewasetu-ai-handout/
 | **Citizen Status Portal** | `https://sewasetu-portal-rlsy.onrender.com/status` | `http://localhost:8000/status` | Mobile + DOB (`DDMMYYYY`) to track application |
 | **Officer Portal** | `https://sewasetu-portal-rlsy.onrender.com/admin` | `http://localhost:8000/admin` | Officer Login (Prod: `Aadmin` / `@dm1n@I23` \| Local: `admin` / `admin123`) |
 | **Officer Program Tokens** | `https://sewasetu-portal-rlsy.onrender.com/admin/tokens` | `http://localhost:8000/admin/tokens` | Admin interface to mint RS256 officer bearer tokens |
-| **Evaluation Dashboard** | *(Configured on MCP service)* | `http://localhost:8001/eval-dashboard` | Real-time benchmark metrics, transcripts, & SQL proofs |
-| **Multilingual AI Guide** | *(Configured on MCP service)* | `http://localhost:8001/mcp-guide` | Setup instructions in **English, Hindi, and Kannada** |
-| **Citizen-Specific Guide** | *(Configured on MCP service)* | `http://localhost:8001/mcp-guide?role=citizen` | Direct guide for applicants using Claude, ChatGPT, Gemini |
-| **Officer-Specific Guide** | *(Configured on MCP service)* | `http://localhost:8001/mcp-guide?role=officer` | Direct guide for officers triaging queues with AI |
-| **Citizen MCP Server** | *(Configured on MCP service)* | `http://localhost:8001/sse` | Streamable HTTP/SSE for citizen AI clients (`scope: citizen`) |
-| **Block Officer MCP** | *(Configured on MCP service)* | `http://localhost:8002/sse` | Streamable HTTP/SSE for officer AI clients (`scope: officer`) |
+| **Evaluation Dashboard** | `https://sewasetu-mcp-81hv.onrender.com/eval-dashboard` | `http://localhost:8001/eval-dashboard` | Real-time benchmark metrics, transcripts, & SQL proofs |
+| **Multilingual AI Guide** | `https://sewasetu-mcp-81hv.onrender.com/mcp-guide` | `http://localhost:8001/mcp-guide` | Setup instructions in **English, Hindi, and Kannada** |
+| **Citizen-Specific Guide** | `https://sewasetu-mcp-81hv.onrender.com/mcp-guide?role=citizen` | `http://localhost:8001/mcp-guide?role=citizen` | Direct guide for applicants using Claude, ChatGPT, Gemini |
+| **Officer-Specific Guide** | `https://sewasetu-mcp-81hv.onrender.com/mcp-guide?role=officer` | `http://localhost:8001/mcp-guide?role=officer` | Direct guide for officers triaging queues with AI |
+| **Citizen MCP Server** | `https://sewasetu-mcp-81hv.onrender.com/sse` | `http://localhost:8001/sse` | Streamable HTTP/SSE for citizen AI clients (`scope: citizen`) |
+| **Block Officer MCP** | *(Configured on port 8002)* | `http://localhost:8002/sse` | Streamable HTTP/SSE for officer AI clients (`scope: officer`) |
 | **Simulated SMS Gateway** | `http://localhost:8000/__gateway/` | Inspect telecom OTPs and dispatch logs (carrier latency simulation) |
 
 ---

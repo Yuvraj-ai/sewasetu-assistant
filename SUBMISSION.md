@@ -15,12 +15,16 @@
 | :--- | :--- | :--- |
 | **Live Production Portal (Render)** | `https://sewasetu-portal-rlsy.onrender.com/` | Public cloud deployment with AI banners |
 | **Live Officer Portal (Render)** | `https://sewasetu-portal-rlsy.onrender.com/admin` | Login (`Aadmin` / `@dm1n@I23`) |
+| **Live Multilingual AI Guide (Render)** | `https://sewasetu-mcp-81hv.onrender.com/mcp-guide` | Public Setup Guide (EN, HI, KN) |
+| **Live Evaluation Dashboard (Render)** | `https://sewasetu-mcp-81hv.onrender.com/eval-dashboard` | Real-time benchmark & transcript proofs |
+| **Live Evaluation API (Render)** | `https://sewasetu-mcp-81hv.onrender.com/api/evals/results` | JSON payload (100% pass rate) |
+| **Live Citizen MCP Stream (Render)** | `https://sewasetu-mcp-81hv.onrender.com/sse` | Protected Streamable SSE (`scope: citizen`) |
 | **Official Citizen Portal (Local)** | `http://localhost:8000` | Public / Citizen sign-in via OTP |
 | **Citizen Status Portal (Local)** | `http://localhost:8000/status` | Mobile Number + DOB (`DDMMYYYY`) |
 | **Officer Judicial Portal (Local)** | `http://localhost:8000/admin` | HTTP Basic Auth (`admin` / `admin123`) |
-| **Evaluation Benchmark Dashboard** | `http://localhost:8001/eval-dashboard` | Public Operator View (Zero Auth required) |
-| **Evaluation Benchmark API** | `http://localhost:8001/api/evals/results` | JSON payload (Pass rate, transcripts, DB proofs) |
-| **Multilingual AI Client Setup Guide** | `http://localhost:8001/mcp-guide` | Public Guide in English, Hindi, Kannada |
+| **Evaluation Benchmark Dashboard (Local)** | `http://localhost:8001/eval-dashboard` | Public Operator View (Zero Auth required) |
+| **Evaluation Benchmark API (Local)** | `http://localhost:8001/api/evals/results` | JSON payload (Pass rate, transcripts, DB proofs) |
+| **Multilingual AI Client Setup Guide (Local)**| `http://localhost:8001/mcp-guide` | Public Guide in English, Hindi, Kannada |
 | **Simulated SMS Gateway** | `http://localhost:8000/__gateway/` | Proxied gateway debugger |
 
 ### 1.2 Officer Login Credentials
@@ -33,11 +37,12 @@
 * **Role:** Block Development Officer / Judicial Review Administrator
 
 ### 1.3 MCP Server Endpoints (Streamable HTTP / SSE)
-* **Citizen MCP Server:** `http://localhost:8001/sse`
+* **Citizen MCP Server (Production):** `https://sewasetu-mcp-81hv.onrender.com/sse`
+* **Citizen MCP Server (Local):** `http://localhost:8001/sse`
   - **Required Scope:** `citizen`
   - **Bearer Token Subject:** `citizen:<mobile>`
   - **Exposed Tools:** `check_eligibility`, `validate_draft_application`, `upload_age_proof`, `submit_application`, `get_application_status`, `withdraw_application`.
-* **Block Officer MCP Server:** `http://localhost:8002/sse`
+* **Block Officer MCP Server (Local):** `http://localhost:8002/sse`
   - **Required Scope:** `officer`
   - **Bearer Token Subject:** `officer:<username>`
   - **Exposed Tools:** `get_dashboard_summary`, `list_pending_applications`, `get_application_dossier`, `decide_application`, `search_applications`.
