@@ -453,6 +453,15 @@ def test_officer_server_unauthenticated_request():
     assert resp.status_code == 401
     assert "Unauthorized" in resp.json()["error"]
 
+    # Verify session fallback for headerless MCP SSE client
+    from officer.server import _SSE_SESSIONS
+    _SSE_SESSIONS["test-sess-off"] = {"sub": "officer:sunita", "username": "sunita", "scope": "officer"}
+    try:
+        msg_resp = client.post("/messages/?session_id=test-sess-off", json={})
+        assert msg_resp.status_code != 401
+    finally:
+        _SSE_SESSIONS.pop("test-sess-off", None)
+
 
 def test_officer_server_forbidden_citizen_token(rsa_keypair):
     """Verify citizen token cannot access officer endpoints (Cross-Role Tool Hijack defense)."""

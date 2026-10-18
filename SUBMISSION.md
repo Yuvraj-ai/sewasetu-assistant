@@ -3,7 +3,7 @@
 **Evaluation Target:** Dual-Isolated Model Context Protocol (MCP) Architecture  
 **Repository:** `sewasetu-assistant` (Invited reviewer: `harshnisar`)  
 **Deployment Date:** October 2026  
-**Test Suite Status:** 89/89 Tests Passing (100% Pass Rate)  
+**Test Suite Status:** 92 passed across mcp/tests/ and tests/ (89 in mcp/tests + 3 in tests; 100% Pass Rate)  
 **Live Eval Suite Status:** 10/10 Scenarios Verified with Deterministic Database Proofs  
 
 ---
@@ -97,12 +97,12 @@ Expected output:
 }
 ```
 
-### Step 3: Run Full Automated Test Suite (89 Tests)
-Run the regression test suite across citizen tools, officer tools, auth/database commons, evaluation harness, and dashboard UI:
+### Step 3: Run Full Automated Test Suite (92 Tests)
+Run the regression test suite across citizen tools, officer tools, auth/database commons, evaluation harness, dashboard UI, and infrastructure scaffolding:
 ```bash
-uv run --with pyyaml --with "pyjwt[crypto]" --with psycopg2-binary --with requests --with pytest --with mcp --with fastapi pytest mcp/tests/ -v
+uv run --with pyyaml --with "pyjwt[crypto]" --with psycopg2-binary --with requests --with pytest --with mcp --with fastapi pytest mcp/tests/ tests/ -v
 ```
-**Test Result:** `89 passed in ~21s` (100% pass rate).
+**Test Result:** `92 passed across mcp/tests/ and tests/ (89 in mcp/tests + 3 in tests)` (100% pass rate).
 
 ---
 

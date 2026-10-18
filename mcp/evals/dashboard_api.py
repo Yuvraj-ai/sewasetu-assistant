@@ -138,27 +138,37 @@ async def get_eval_results(
     return response_data
 
 
+_eval_run_lock = asyncio.Lock()
+
+
 @router.post("/api/evals/run")
 async def trigger_eval_run():
     """Trigger execution of all 10 evaluation scenarios and return fresh results."""
-    try:
-        # Run asynchronously in a worker thread so we do not block event loop
-        report: EvaluationReport = await asyncio.to_thread(run_all_evals, persist=True)
-        report_dict = report.to_dict()
-        enriched = enrich_report_with_personas(report_dict)
-
-        response_data = dict(enriched or {})
-        response_data["status"] = "ok"
-        response_data["message"] = "Evaluation benchmark suite executed successfully"
-        response_data["report"] = enriched
-        response_data["latest"] = enriched
-        return response_data
-    except Exception as exc:
-        logger.exception("Error executing evaluation run: %s", exc)
+    if _eval_run_lock.locked():
         return JSONResponse(
-            {"error": f"Evaluation execution failed: {exc}"},
-            status_code=500,
+            status_code=409,
+            content={"status": "busy", "message": "Evaluation run currently in progress"},
         )
+
+    async with _eval_run_lock:
+        try:
+            # Run asynchronously in a worker thread so we do not block event loop
+            report: EvaluationReport = await asyncio.to_thread(run_all_evals, persist=True)
+            report_dict = report.to_dict()
+            enriched = enrich_report_with_personas(report_dict)
+
+            response_data = dict(enriched or {})
+            response_data["status"] = "ok"
+            response_data["message"] = "Evaluation benchmark suite executed successfully"
+            response_data["report"] = enriched
+            response_data["latest"] = enriched
+            return response_data
+        except Exception as exc:
+            logger.exception("Error executing evaluation run: %s", exc)
+            return JSONResponse(
+                {"error": f"Evaluation execution failed: {exc}"},
+                status_code=500,
+            )
 
 
 def create_dashboard_app() -> FastAPI:

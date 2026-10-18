@@ -33,6 +33,20 @@ from citizen.server import create_citizen_app, app as citizen_app
 from evals.runner import get_latest_eval_report, run_all_evals
 
 
+@pytest.fixture(autouse=True)
+def isolate_runs_file(tmp_path, monkeypatch):
+    """Ensure dashboard tests do not pollute committed mcp/evals/data/runs.json."""
+    import shutil
+    import evals.runner as runner_mod
+    original_runs = runner_mod.RUNS_FILE
+    temp_runs = tmp_path / "runs.json"
+    if original_runs.exists():
+        shutil.copyfile(original_runs, temp_runs)
+    monkeypatch.setattr(runner_mod, "RUNS_FILE", temp_runs)
+    monkeypatch.setattr(runner_mod, "DATA_DIR", tmp_path)
+    yield
+
+
 @pytest.fixture
 def standalone_client():
     """Test client for standalone dashboard FastAPI application."""
@@ -165,6 +179,20 @@ def test_get_eval_results_via_citizen_server_port_8001(citizen_server_client):
 
 def test_trigger_eval_run_endpoint(standalone_client):
     """Verify POST /api/evals/run re-executes all 10 scenarios and returns fresh evaluation report."""
+    from evals.dashboard_api import _eval_run_lock
+    import asyncio
+
+    # Verify concurrency guard returns HTTP 409 Conflict when locked
+    asyncio.run(_eval_run_lock.acquire())
+    try:
+        locked_resp = standalone_client.post("/api/evals/run")
+        assert locked_resp.status_code == 409
+        data = locked_resp.json()
+        assert data["status"] == "busy"
+        assert "in progress" in data["message"]
+    finally:
+        _eval_run_lock.release()
+
     response = standalone_client.post("/api/evals/run")
     assert response.status_code == 200
     assert "application/json" in response.headers.get("content-type", "")

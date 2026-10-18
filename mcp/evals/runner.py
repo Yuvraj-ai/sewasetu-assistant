@@ -1985,10 +1985,19 @@ def persist_eval_report(report: EvaluationReport) -> None:
             "total_runs": len(history),
             "updated_at": datetime.now().isoformat(),
         }
-        with open(RUNS_FILE, "w", encoding="utf-8") as f:
+        # Atomic file write: write to a temporary file in the same directory first and use os.replace
+        temp_file = RUNS_FILE.parent / f".runs.json.tmp.{os.getpid()}"
+        with open(temp_file, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temp_file, RUNS_FILE)
     except Exception as exc:
         logger.error("Failed to persist evaluation report to %s: %s", RUNS_FILE, exc)
+
+
+# Backwards compatibility / senior reviewer alias
+save_runs_to_disk = persist_eval_report
 
 
 def get_latest_eval_report() -> Optional[Dict[str, Any]]:

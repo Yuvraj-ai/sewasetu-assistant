@@ -5,6 +5,7 @@ Exposes FastMCP Server-Sent Events (/sse) and JSON-RPC message endpoints (/messa
 for citizen applicants, secured via OAuth 2.1 RS256 Bearer JWT authentication (scope: citizen).
 """
 
+import time
 import logging
 from typing import Optional, Dict, Any
 
@@ -49,6 +50,18 @@ except (ImportError, ModuleNotFoundError):
 
 logger = logging.getLogger("mcp.citizen.server")
 
+# In-memory mapping of active SSE session_id -> verified JWT claims
+_SSE_SESSIONS: Dict[str, Dict[str, Any]] = {}
+
+
+def _get_sse_transport(app: Any) -> Optional[Any]:
+    """Retrieve FastMCP SseServerTransport instance from Starlette routes."""
+    for route in getattr(app, "routes", []):
+        if getattr(route, "path", None) == "/messages":
+            endpoint = getattr(route, "app", None)
+            return getattr(endpoint, "__self__", None)
+    return None
+
 
 class CitizenAuthMiddleware(BaseHTTPMiddleware):
     """Starlette middleware to enforce RS256 JWT validation requiring `scope: citizen`
@@ -77,43 +90,79 @@ class CitizenAuthMiddleware(BaseHTTPMiddleware):
         elif "access_token" in request.query_params:
             token = request.query_params["access_token"]
 
+        claims: Optional[Dict[str, Any]] = None
         if not token:
-            return JSONResponse(
-                {"error": "Unauthorized: Missing Bearer token in Authorization header or query parameter"},
-                status_code=401,
-            )
+            # Fallback for headerless MCP SSE clients on /messages or /sse with existing session_id
+            session_id = request.query_params.get("session_id")
+            if session_id and session_id in _SSE_SESSIONS:
+                cached_claims = _SSE_SESSIONS[session_id]
+                exp = cached_claims.get("exp")
+                if exp and time.time() > exp:
+                    _SSE_SESSIONS.pop(session_id, None)
+                    return JSONResponse(
+                        {"error": "Unauthorized: Session token expired"},
+                        status_code=401,
+                    )
+                claims = cached_claims
+            else:
+                return JSONResponse(
+                    {"error": "Unauthorized: Missing Bearer token in Authorization header or query parameter"},
+                    status_code=401,
+                )
 
-        try:
-            claims = verify_jwt_token(token, required_scope="citizen")
-        except InsufficientScopeError as exc:
-            return JSONResponse(
-                {"error": f"Forbidden: {exc}"},
-                status_code=403,
-            )
-        except TokenExpiredError as exc:
-            return JSONResponse(
-                {"error": f"Unauthorized: Token expired - {exc}"},
-                status_code=401,
-            )
-        except AuthError as exc:
-            return JSONResponse(
-                {"error": f"Unauthorized: {exc}"},
-                status_code=401,
-            )
-        except Exception as exc:
-            logger.exception("Unexpected error verifying token: %s", exc)
-            return JSONResponse(
-                {"error": f"Unauthorized: Invalid authentication credentials ({exc})"},
-                status_code=401,
-            )
+        if claims is None and token:
+            try:
+                claims = verify_jwt_token(token, required_scope="citizen")
+            except InsufficientScopeError as exc:
+                return JSONResponse(
+                    {"error": f"Forbidden: {exc}"},
+                    status_code=403,
+                )
+            except TokenExpiredError as exc:
+                return JSONResponse(
+                    {"error": f"Unauthorized: Token expired - {exc}"},
+                    status_code=401,
+                )
+            except AuthError as exc:
+                return JSONResponse(
+                    {"error": f"Unauthorized: {exc}"},
+                    status_code=401,
+                )
+            except Exception as exc:
+                logger.exception("Unexpected error verifying token: %s", exc)
+                return JSONResponse(
+                    {"error": f"Unauthorized: Invalid authentication credentials ({exc})"},
+                    status_code=401,
+                )
+
+        # If query parameter has session_id, associate claims immediately
+        if "session_id" in request.query_params and claims:
+            _SSE_SESSIONS[request.query_params["session_id"]] = claims
 
         # Bind authenticated context for downstream tool execution
-        mobile = claims.get("mobile")
+        mobile = claims.get("mobile") if claims else None
         set_citizen_context(mobile, claims)
         request.state.claims = claims
         request.state.mobile = mobile
 
+        # Track sessions before dispatch if connecting to /sse
+        transport = _get_sse_transport(request.app)
+        before_sessions = (
+            set(k.hex if hasattr(k, "hex") else str(k) for k in transport._read_stream_writers.keys())
+            if transport and hasattr(transport, "_read_stream_writers")
+            else set()
+        )
+
         response = await call_next(request)
+
+        # When FastMCP assigns a session ID during /sse connection, register it
+        if transport and hasattr(transport, "_read_stream_writers") and claims:
+            for sid_obj in transport._read_stream_writers.keys():
+                sid_hex = sid_obj.hex if hasattr(sid_obj, "hex") else str(sid_obj)
+                if sid_hex not in before_sessions:
+                    _SSE_SESSIONS[sid_hex] = claims
+                    _SSE_SESSIONS[str(sid_obj)] = claims
+
         return response
 
 

@@ -393,6 +393,15 @@ def test_citizen_server_unauthenticated_request(rsa_keypair):
     assert resp.status_code == 401
     assert "Unauthorized" in resp.json()["error"]
 
+    # Verify session fallback for headerless MCP SSE client
+    from citizen.server import _SSE_SESSIONS
+    _SSE_SESSIONS["test-sess-cit"] = {"sub": "citizen:9876543210", "mobile": "9876543210", "scope": "citizen"}
+    try:
+        msg_resp = client.post("/messages/?session_id=test-sess-cit", json={})
+        assert msg_resp.status_code != 401
+    finally:
+        _SSE_SESSIONS.pop("test-sess-cit", None)
+
 
 def test_citizen_server_forbidden_scope(rsa_keypair):
     app = create_citizen_app()

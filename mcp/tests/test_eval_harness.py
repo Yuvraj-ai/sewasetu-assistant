@@ -82,7 +82,7 @@ def test_category_distribution():
 
 def test_run_all_evals_produces_structured_report():
     """Execute all 10 scenarios and verify EvaluationReport structure, 100% pass rate, and KPIs."""
-    report = run_all_evals(persist=True)
+    report = run_all_evals(persist=False)
 
     assert isinstance(report, EvaluationReport)
     assert report.run_id.startswith("eval-run-")
@@ -207,12 +207,17 @@ def test_unknown_scenario_raises_value_error():
 # Test 6: Persistence to runs.json and Retrieval Helpers
 # ---------------------------------------------------------------------------
 
-def test_runs_json_persistence():
-    """Verify eval reports are persisted to mcp/evals/data/runs.json and accessible via getter APIs."""
+def test_runs_json_persistence(tmp_path, monkeypatch):
+    """Verify eval reports are persisted to runs.json and accessible via getter APIs without polluting repo."""
+    test_runs_file = tmp_path / "runs.json"
+    import evals.runner as runner_mod
+    monkeypatch.setattr(runner_mod, "RUNS_FILE", test_runs_file)
+    monkeypatch.setattr(runner_mod, "DATA_DIR", tmp_path)
+
     report = run_all_evals(persist=True)
 
-    assert RUNS_FILE.exists()
-    with open(RUNS_FILE, "r", encoding="utf-8") as f:
+    assert test_runs_file.exists()
+    with open(test_runs_file, "r", encoding="utf-8") as f:
         data = json.load(f)
 
     assert "latest" in data
