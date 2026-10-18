@@ -56,11 +56,15 @@ class CitizenAuthMiddleware(BaseHTTPMiddleware):
     and bind the authenticated citizen identity (`sub: citizen:<mobile>`) to the execution context.
     """
 
-    PUBLIC_PATHS = {"/health", "/docs", "/openapi.json"}
+    PUBLIC_PATHS = {"/health", "/docs", "/openapi.json", "/eval-dashboard"}
 
     async def dispatch(self, request: Request, call_next):
-        # Allow unrestricted access to health and schema documentation endpoints
-        if request.url.path in self.PUBLIC_PATHS:
+        # Allow unrestricted access to health, schema, and eval-dashboard routes
+        if (
+            request.url.path in self.PUBLIC_PATHS
+            or request.url.path.startswith("/eval-dashboard")
+            or request.url.path.startswith("/api/evals")
+        ):
             return await call_next(request)
 
         # Extract token from Authorization header or URL query parameter
@@ -123,8 +127,8 @@ async def health_check(request: Request) -> JSONResponse:
     })
 
 
-def create_citizen_app() -> Starlette:
-    """Build and configure the Citizen MCP Starlette application with tools and security."""
+def create_citizen_app(include_dashboard: bool = True) -> Starlette:
+    """Build and configure the Citizen MCP Starlette application with tools, security, and evaluation dashboard."""
     mcp_server = FastMCP(
         name="citizen-mcp",
         title="Sewa Setu Citizen MCP Server",
@@ -150,6 +154,14 @@ def create_citizen_app() -> Starlette:
 
     # Add health route
     sse_app.add_route("/health", health_check, methods=["GET"])
+
+    # Mount evaluation dashboard web interface and API
+    if include_dashboard:
+        try:
+            from evals.dashboard_api import dashboard_app
+        except (ImportError, ModuleNotFoundError):
+            from mcp.evals.dashboard_api import dashboard_app
+        sse_app.mount("/", dashboard_app)
 
     # Attach JWT authentication middleware
     sse_app.add_middleware(CitizenAuthMiddleware)
