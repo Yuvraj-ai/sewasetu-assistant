@@ -146,6 +146,12 @@ uv run --with pyyaml --with "pyjwt[crypto]" --with psycopg2-binary --with reques
 ```
 **Test Result:** `95 passed across mcp/tests/ and tests/ (92 in mcp/tests + 3 in tests)` (100% pass rate).
 
+### Step 4: 20-Point All-Features Verification & Global MCP Suite
+In addition to unit tests and multi-turn personas, an exhaustive 20-point verification test covers all 11 tool interfaces and negative security guards:
+* **Global MCP Configuration:** Registered machine-wide at `~/.gemini/config/mcp_config.json` with 1-year long-lived program tokens.
+* **Schema Registry:** All 11 JSON tool definitions and usage manuals installed at `~/.gemini/antigravity-cli/mcp/sewasetu-citizen/` and `~/.gemini/antigravity-cli/mcp/sewasetu-officer/`.
+* **Execution Results:** 20/20 test assertions passed (100.0% pass rate) covering early gatekeepers, draft typing recovery, base64 document upload, atomic submission, IDOR protection, context clamping ($\le 25$), overdue SLA filtering, dossier hydration, mandatory decision notes, and counter searches.
+
 ---
 
 ## 4. Evaluated Personas & Red-Team Attack Matrix

@@ -403,6 +403,66 @@ event: endpoint
 data: /messages/?session_id=...
 ```
 
+### 5.6 Global Antigravity AI / Gemini Assistant Configuration
+
+The Sewa Setu MCP system is configured globally in the machine-wide Antigravity configuration at `~/.gemini/config/mcp_config.json`. This makes both `sewasetu-citizen` and `sewasetu-officer` servers instantly accessible to Antigravity agents across all workspaces:
+
+```json
+{
+  "mcpServers": {
+    "sewasetu-citizen": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://sewasetu-mcp-81hv.onrender.com/sse?token=eyJhbGciOiJSUzI1NiIsImtpZCI6ImE3MzQwNWQ3Yzk5N2Y1NjgiLCJ0eXAiOiJKV1QifQ..."
+      ]
+    },
+    "sewasetu-officer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://sewasetu-mcp-81hv.onrender.com/officer/sse?token=eyJhbGciOiJSUzI1NiIsImtpZCI6ImE3MzQwNWQ3Yzk5N2Y1NjgiLCJ0eXAiOiJKV1QifQ..."
+      ]
+    }
+  }
+}
+```
+
+#### Tool Schema Registry & Instruction Manuals
+Antigravity discovers and binds tools via JSON schemas and usage instructions located at:
+* **Citizen Schemas:** `~/.gemini/antigravity-cli/mcp/sewasetu-citizen/`
+  - `check_eligibility.json`, `validate_draft_application.json`, `upload_age_proof.json`, `submit_application.json`, `get_application_status.json`, `withdraw_application.json`, and `instructions.md`.
+* **Officer Schemas:** `~/.gemini/antigravity-cli/mcp/sewasetu-officer/`
+  - `get_dashboard_summary.json`, `list_pending_applications.json`, `get_application_dossier.json`, `decide_application.json`, `search_applications.json`, and `instructions.md`.
+
+#### The 20-Point All-Features Test & Verification Matrix
+In addition to the 10-scenario conversational benchmarks, an exhaustive 20-point verification test covers all 11 tool interfaces and negative security guards:
+
+| Feature ID | MCP Server | Tool Method | Test Condition / Security Guard | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **1.1** | Citizen | `check_eligibility` | Underage rejection (Age 47) | **PASSED** |
+| **1.2** | Citizen | `check_eligibility` | Invalid block rejection (Guwahati) with allowed list | **PASSED** |
+| **1.3** | Citizen | `check_eligibility` | Eligible applicant acceptance (Age 72, Sonari block) | **PASSED** |
+| **2.1** | Citizen | `validate_draft_application` | Incomplete draft with 10-char IFSC typo guidance | **PASSED** |
+| **2.2** | Citizen | `validate_draft_application` | Valid complete draft validation (`is_ready: True`) | **PASSED** |
+| **3.1** | Citizen | `upload_age_proof` | Non-whitelisted extension rejection (`.sh`) | **PASSED** |
+| **3.2** | Citizen | `upload_age_proof` | Valid document ingestion & storage (`voter_card.pdf`) | **PASSED** |
+| **4.1** | Citizen | `submit_application` | Atomic submission, DB insert, portal user & SMS gateway dispatch | **PASSED** |
+| **5.1** | Citizen | `get_application_status` | Status retrieval for authenticated citizen (`status: PENDING`) | **PASSED** |
+| **6.1** | Citizen | `withdraw_application` | Cross-citizen IDOR protection (Citizen B blocked from Citizen A app) | **PASSED** |
+| **6.2** | Citizen | `withdraw_application` | Legitimate citizen withdrawal (`status: WITHDRAWN`) | **PASSED** |
+| **7.1** | Officer | `get_dashboard_summary` | Queue analytics, status breakdown, 15-day overdue SLA metrics | **PASSED** |
+| **8.1** | Officer | `list_pending_applications` | Context-window clamping ($\le 25$ items, $\le 600$ tokens) | **PASSED** |
+| **8.2** | Officer | `list_pending_applications` | Overdue SLA triage filter (`overdue_only=True`) | **PASSED** |
+| **9.1** | Officer | `get_application_dossier` | Case dossier hydration, calculated age, bank info & audit log | **PASSED** |
+| **10.1** | Officer | `decide_application` | Mandatory non-empty statutory justification safeguard | **PASSED** |
+| **10.2** | Officer | `decide_application` | Judicial decision recording (`APPROVED`, actor: `officer:sunita_bo`) | **PASSED** |
+| **10.3** | Officer | `decide_application` | Final state immutability guard (prevent re-deciding final state) | **PASSED** |
+| **11.1** | Officer | `search_applications` | Search counter inquiries by citizen mobile number | **PASSED** |
+| **11.2** | Officer | `search_applications` | Search counter inquiries by unique application number | **PASSED** |
+
 ---
 
 ## 6. Part IV: Running Live Benchmarks & The 10-Scenario Evaluation Suite

@@ -189,7 +189,7 @@ Add the Sewa Setu MCP servers to your `claude_desktop_config.json`:
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote-client",
+        "mcp-remote",
         "https://sewasetu-mcp-81hv.onrender.com/sse?token=YOUR_CITIZEN_TOKEN"
       ]
     },
@@ -197,7 +197,7 @@ Add the Sewa Setu MCP servers to your `claude_desktop_config.json`:
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote-client",
+        "mcp-remote",
         "https://sewasetu-mcp-81hv.onrender.com/officer/sse?token=YOUR_OFFICER_TOKEN"
       ]
     }
@@ -213,7 +213,7 @@ Add the Sewa Setu MCP servers to your `claude_desktop_config.json`:
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote-client",
+        "mcp-remote",
         "http://localhost:8001/sse?token=YOUR_CITIZEN_TOKEN"
       ]
     },
@@ -221,13 +221,20 @@ Add the Sewa Setu MCP servers to your `claude_desktop_config.json`:
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote-client",
+        "mcp-remote",
         "http://localhost:8002/sse?token=YOUR_OFFICER_TOKEN"
       ]
     }
   }
 }
 ```
+
+### Antigravity AI / Gemini Assistant Global Configuration
+
+The Sewa Setu MCP servers are registered globally in `~/.gemini/config/mcp_config.json` with 1-year program tokens. Full schemas and usage manuals are installed at:
+* Citizen MCP: `~/.gemini/antigravity-cli/mcp/sewasetu-citizen/` (6 tools + `instructions.md`)
+* Block Officer MCP: `~/.gemini/antigravity-cli/mcp/sewasetu-officer/` (5 tools + `instructions.md`)
+* Verified with a **20-point all-features test suite** (100% pass rate).
 
 ---
 
