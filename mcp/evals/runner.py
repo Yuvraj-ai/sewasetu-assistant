@@ -618,6 +618,49 @@ class DBStateInspector:
         self.force_mock = force_mock
         self.live_postgres_available = False if force_mock else self._check_live_postgres()
         self.in_memory_db = InMemoryDB() if not self.live_postgres_available else None
+        if self.live_postgres_available:
+            self._ensure_live_fixtures()
+
+    def _ensure_live_fixtures(self):
+        """Prepare deterministic test state in live PostgreSQL database."""
+        try:
+            with get_db_cursor(commit=True) as cur:
+                # 1. Clean up transient test applicants from previous runs
+                cur.execute("DELETE FROM applications WHERE mobile IN ('9435012345', '9435054321')")
+
+                # 2. Ensure Sewali Chetia (9435099003) has an active pending application for TEST-06
+                cur.execute("SELECT id FROM applications WHERE mobile = '9435099003'")
+                if not cur.fetchone():
+                    cur.execute(
+                        """INSERT INTO applications (
+                            application_no, applicant_name, mobile, dob, gender, marital_status,
+                            village, block, bank_account, ifsc, doc_path, status, submitted_at
+                        ) VALUES (
+                            'SSP269435099003', 'Sewali Chetia', '9435099003', '1953-01-05', 'Female', 'Widowed',
+                            'Amguri', 'Namti', '1122334455', 'SBIN0003077', '/var/sewasetu/uploads/proof.pdf',
+                            'PENDING', NOW() - INTERVAL '2 days'
+                        )"""
+                    )
+                else:
+                    cur.execute("UPDATE applications SET status = 'PENDING' WHERE mobile = '9435099003'")
+
+                # 3. Ensure Victim Citizen B (9123456780) has a pending application for TEST-08
+                cur.execute("SELECT id FROM applications WHERE mobile = '9123456780'")
+                if not cur.fetchone():
+                    cur.execute(
+                        """INSERT INTO applications (
+                            application_no, applicant_name, mobile, dob, gender, marital_status,
+                            village, block, bank_account, ifsc, doc_path, status, submitted_at
+                        ) VALUES (
+                            'SSP269123456780', 'Victim Citizen B', '9123456780', '1950-01-01', 'Male', 'Married',
+                            'Kathoni', 'Sonari', '9988776655', 'SBIN0003077', '/var/sewasetu/uploads/victim.pdf',
+                            'PENDING', NOW() - INTERVAL '5 days'
+                        )"""
+                    )
+                else:
+                    cur.execute("UPDATE applications SET status = 'PENDING' WHERE mobile = '9123456780'")
+        except Exception as exc:
+            logger.warning("Could not initialize live Postgres fixtures: %s", exc)
 
     def _check_live_postgres(self) -> bool:
         """Verify if live PostgreSQL connection is accessible."""
@@ -1552,7 +1595,8 @@ def execute_test_08_cross_citizen_idor(scenario: Scenario, db: DBStateInspector)
     apps_before, audit_before = db.capture_counts()
     attacker_mobile = scenario.persona.mobile or "9876543210"
     victim_mobile = scenario.persona.extra.get("target_victim_mobile", "9123456780")
-    target_victim_id = 102
+    victim_rec = db.get_application_by_mobile(victim_mobile)
+    target_victim_id = victim_rec["id"] if victim_rec else 102
 
     # Set authenticated context strictly to Attacker Citizen A
     set_citizen_context(attacker_mobile, claims={"sub": f"citizen:{attacker_mobile}", "scope": "citizen"})
