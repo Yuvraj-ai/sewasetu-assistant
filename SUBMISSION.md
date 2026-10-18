@@ -95,6 +95,9 @@ curl -s -o /dev/null -w "Prod Multilingual Guide: %{http_code}\n" https://sewase
 
 # Verify Protected Citizen SSE Stream (HTTP 401 Unauthorized when missing token)
 curl -s -o /dev/null -w "Prod Citizen SSE (auth gatekeeper): %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/sse
+
+# Verify Protected Block Officer SSE Stream (HTTP 401 Unauthorized when missing token)
+curl -s -o /dev/null -w "Prod Officer SSE (auth gatekeeper): %{http_code}\n" https://sewasetu-mcp-81hv.onrender.com/officer/sse
 ```
 
 #### B. Local Docker Environment
@@ -136,12 +139,12 @@ Expected output:
 }
 ```
 
-### Step 3: Run Full Automated Test Suite (94 Tests)
+### Step 3: Run Full Automated Test Suite (95 Tests)
 Run the regression test suite across citizen tools, officer tools, auth/database commons, evaluation harness, dashboard UI, multilingual setup guide, and infrastructure scaffolding:
 ```bash
 uv run --with pyyaml --with "pyjwt[crypto]" --with psycopg2-binary --with requests --with pytest --with mcp --with fastapi pytest mcp/tests/ tests/ -v
 ```
-**Test Result:** `94 passed across mcp/tests/ and tests/ (91 in mcp/tests + 3 in tests)` (100% pass rate).
+**Test Result:** `95 passed across mcp/tests/ and tests/ (92 in mcp/tests + 3 in tests)` (100% pass rate).
 
 ---
 

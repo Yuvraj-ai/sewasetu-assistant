@@ -40,7 +40,7 @@ sewasetu-ai-handout/
 │   │       ├── dashboard.html  # Interactive Evaluation Web Dashboard
 │   │       └── mcp_guide.html  # Multilingual AI Setup Guide (English, Hindi, Kannada, Citizen/Officer roles)
 │   │
-│   ├── tests/                  # MCP Unit & Integration Test Suite (91 tests passing)
+│   ├── tests/                  # MCP Unit & Integration Test Suite (92 tests passing)
 │   └── main.py                 # Multi-server ASGI runner hosting Ports 8001 & 8002 concurrently
 │
 ├── seed/                       # Production Database Snapshot

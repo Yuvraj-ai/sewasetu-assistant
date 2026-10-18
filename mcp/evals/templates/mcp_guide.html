@@ -1747,12 +1747,23 @@
             }
           });
 
-          // Dynamically rewrite code blocks from localhost to live Render endpoints
+          // Dynamically rewrite code blocks from localhost/placeholders to live Render endpoints
           document.querySelectorAll('code').forEach(el => {
             if (el.children.length === 0) {
               el.textContent = el.textContent
                 .replace(/http:\/\/localhost:8001\/sse/g, 'https://sewasetu-mcp-81hv.onrender.com/sse')
-                .replace(/http:\/\/localhost:8002\/sse/g, 'https://sewasetu-mcp-81hv.onrender.com/officer/sse');
+                .replace(/http:\/\/localhost:8002\/sse/g, 'https://sewasetu-mcp-81hv.onrender.com/officer/sse')
+                .replace(/http:\/\/<your-(?:server-ip|host)>:8001\/sse/g, 'https://sewasetu-mcp-81hv.onrender.com/sse')
+                .replace(/http:\/\/<your-(?:server-ip|host)>:8002\/sse/g, 'https://sewasetu-mcp-81hv.onrender.com/officer/sse');
+            }
+          });
+
+          // Dynamically rewrite badge endpoints
+          document.querySelectorAll('.badge-endpoint').forEach(el => {
+            if (el.textContent.includes('8001')) {
+              el.textContent = 'https://sewasetu-mcp-81hv.onrender.com/sse';
+            } else if (el.textContent.includes('8002')) {
+              el.textContent = 'https://sewasetu-mcp-81hv.onrender.com/officer/sse';
             }
           });
         }

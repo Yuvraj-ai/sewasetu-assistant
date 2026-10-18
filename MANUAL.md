@@ -11,7 +11,7 @@ This manual provides end-to-end instructions for running, testing, and deploying
 4. [Part II: Desktop Native Development Mode (Without Docker)](#4-part-ii-desktop-native-development-mode-without-docker)
 5. [Part III: Connecting Desktop AI Clients (Claude Desktop, Cursor, MCP Inspector)](#5-part-iii-connecting-desktop-ai-clients-claude-desktop-cursor-mcp-inspector)
 6. [Part IV: Running Live Benchmarks & The 10-Scenario Evaluation Suite](#6-part-iv-running-live-benchmarks--the-10-scenario-evaluation-suite)
-7. [Part V: Automated Regression Testing (94 Test Suite)](#7-part-v-automated-regression-testing-94-test-suite)
+7. [Part V: Automated Regression Testing (95 Test Suite)](#7-part-v-automated-regression-testing-95-test-suite)
 8. [Part VI: Production Server Deployment & Reverse Proxy Setup](#8-part-vi-production-server-deployment--reverse-proxy-setup)
 9. [Part VII: Operational Playbook & Troubleshooting](#9-part-vii-operational-playbook--troubleshooting)
 
@@ -369,8 +369,11 @@ Add the Sewa Setu MCP servers to your Claude Desktop configuration file:
 ### 5.4 Testing with the Official MCP Inspector
 You can interactively inspect and invoke tools using the `@modelcontextprotocol/inspector` web tool:
 ```bash
-# Test against Live Cloud Production (Render)
+# Test against Live Cloud Production (Render) - Citizen
 npx @modelcontextprotocol/inspector https://sewasetu-mcp-81hv.onrender.com/sse?token=YOUR_CITIZEN_JWT_TOKEN
+
+# Test against Live Cloud Production (Render) - Block Officer
+npx @modelcontextprotocol/inspector https://sewasetu-mcp-81hv.onrender.com/officer/sse?token=YOUR_OFFICER_JWT_TOKEN
 
 # Test against Local Docker Citizen server
 npx @modelcontextprotocol/inspector http://localhost:8001/sse?token=YOUR_CITIZEN_JWT_TOKEN
@@ -382,11 +385,17 @@ npx @modelcontextprotocol/inspector http://localhost:8002/sse?token=YOUR_OFFICER
 ### 5.5 Testing MCP Endpoints via Direct SSE Curl
 Subscribe to real-time events over HTTP:
 ```bash
-# Cloud Production (Render)
+# Cloud Production (Render) - Citizen
 curl -N -H "Authorization: Bearer YOUR_CITIZEN_JWT_TOKEN" https://sewasetu-mcp-81hv.onrender.com/sse
 
-# Local Docker
+# Cloud Production (Render) - Block Officer
+curl -N -H "Authorization: Bearer YOUR_OFFICER_JWT_TOKEN" https://sewasetu-mcp-81hv.onrender.com/officer/sse
+
+# Local Docker - Citizen
 curl -N -H "Authorization: Bearer YOUR_CITIZEN_JWT_TOKEN" http://localhost:8001/sse
+
+# Local Docker - Block Officer
+curl -N -H "Authorization: Bearer YOUR_OFFICER_JWT_TOKEN" http://localhost:8002/sse
 ```
 The server will respond with an endpoint event:
 ```text
@@ -476,7 +485,7 @@ Expected output:
 
 ---
 
-## 7. Part V: Automated Regression Testing (94 Test Suite)
+## 7. Part V: Automated Regression Testing (95 Test Suite)
 
 The test suite covers:
 * `tests/test_scaffolding.py`: Docker Compose, port bindings, and directory integrity (3 tests).
@@ -484,11 +493,11 @@ The test suite covers:
 * `mcp/tests/test_citizen_tools.py`: Eligibility gatekeeper, draft validator, document upload, atomic submission (20 tests).
 * `mcp/tests/test_officer_tools.py`: SLA queue triage, context window clamping $\le 25$, dossier review, judicial decisions (18 tests).
 * `mcp/tests/test_eval_harness.py`: 10 evaluation scenarios, transcript capture, SQL assertions (18 tests).
-* `mcp/tests/test_dashboard_ui.py`: `/eval-dashboard` route, `/mcp-guide` multilingual guide, `/api/evals/*` endpoints, concurrency lock (12 tests).
+* `mcp/tests/test_dashboard_ui.py`: `/eval-dashboard` route, `/mcp-guide` multilingual guide, `/api/evals/*` endpoints, concurrency lock, mounted cloud officer endpoints (13 tests).
 
 ### Option A: Run Tests Inside Docker Container
 ```bash
-# Run the 91 MCP unit and integration tests
+# Run the 92 MCP unit and integration tests
 docker compose exec -T mcp pytest tests/ -v
 
 # Run the 3 scaffolding tests on host
@@ -506,11 +515,11 @@ pytest mcp/tests/ tests/ -v
 
 Expected output summary:
 ```text
-============================== 91 passed in 5.10s ==============================
+============================== 92 passed in 5.41s ==============================
 ...
-Ran 3 tests in 0.012s
+Ran 3 tests in 0.020s
 OK
-Total: 94 passed, 0 failed (100% pass rate)
+Total: 95 passed, 0 failed (100% pass rate)
 ```
 
 ---
@@ -660,6 +669,8 @@ sudo kill -9 <PID>
 | **View Live Dashboard** | [`https://sewasetu-mcp-81hv.onrender.com/eval-dashboard`](https://sewasetu-mcp-81hv.onrender.com/eval-dashboard) | `http://localhost:8001/eval-dashboard` |
 | **Multilingual AI Guide** | [`https://sewasetu-mcp-81hv.onrender.com/mcp-guide`](https://sewasetu-mcp-81hv.onrender.com/mcp-guide) | `http://localhost:8001/mcp-guide` |
 | **Trigger Live Evaluations** | `curl -s -X POST https://sewasetu-mcp-81hv.onrender.com/api/evals/run \| jq` | `curl -s -X POST http://localhost:8001/api/evals/run \| jq` |
+| **Citizen MCP Server (SSE)** | [`https://sewasetu-mcp-81hv.onrender.com/sse`](https://sewasetu-mcp-81hv.onrender.com/sse) | `http://localhost:8001/sse` |
+| **Block Officer MCP (SSE)** | [`https://sewasetu-mcp-81hv.onrender.com/officer/sse`](https://sewasetu-mcp-81hv.onrender.com/officer/sse) | `http://localhost:8002/sse` |
 | **Inspect SMS Gateway** | [`https://sewasetu-portal-rlsy.onrender.com/__gateway/`](https://sewasetu-portal-rlsy.onrender.com/__gateway/) | `http://localhost:8000/__gateway/` |
 | **Run Regression Tests** | — | `docker compose exec -T mcp pytest tests/` |
 | **Start Everything (Docker)** | — | `ADMIN_PASSWORD=admin123 docker compose up --build -d` |
